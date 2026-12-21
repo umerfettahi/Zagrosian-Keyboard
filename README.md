@@ -119,23 +119,3 @@ local storage, applies them on page load, and synchronises open tabs with the
 
 Supported interface locale files live in `locales/`: `en.json`, `fa.json`,
 `ckb.json`, and `lrc.json`. Edit the JSON values without changing their keys.
-
-
-## Interface languages
-
-The public interface currently exposes **English** and **Persian** only. Kurdish and Luri locale JSON files are retained in `locales/` for possible future reactivation, but they are not selectable.
-
-## Community polls (Supabase setup)
-
-The poll pages are `polls.html` (public voting) and `admin.html` (administrator dashboard). They require a Supabase project; GitHub Pages alone cannot securely store shared votes or protect administrator actions.
-
-1. Create a Supabase project and enable **Anonymous Sign-Ins** under Authentication → Providers. This lets visitors vote without creating an account; each anonymous browser identity can vote once per poll.
-2. In the Supabase SQL Editor, run all statements in `supabase-polls.sql`.
-3. Create the administrator's account in Supabase Authentication (email/password).
-4. Copy that account's user UUID from Authentication → Users. Replace `ADMIN_USER_UUID` in the final example comment in the SQL file and run that `insert into public.poll_admins ...` statement. Do not grant admin access to ordinary users.
-5. Put the Supabase Project URL and public anon key in `supabase-config.js`. The anon key is intended for browser use; **never** put a service-role key in this file.
-6. Commit and deploy the files. Open `polls.html` to vote and `admin.html` to sign in and manage polls.
-
-The administrator can create, edit, publish/unpublish, and delete polls, with 2–8 options and optional Persian question text. Results can be made public or hidden. Supabase Row Level Security restricts poll management to UUIDs listed in `poll_admins`, and restricts each voter to one vote per poll. Anonymous voter identity is browser/session based and is not a strong identity check; users may be able to vote again from another browser or after clearing their auth storage. For stronger identity assurance, require verified accounts instead.
-
-The Supabase project URL and anon key are intentionally blank in `supabase-config.js`. The poll service will display a setup message until the project is configured.
