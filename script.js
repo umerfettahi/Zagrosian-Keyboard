@@ -6,47 +6,71 @@ const words = s => s.split(' ');
 /* ---------- Layouts ---------- */
 const LANGS = {
   arami: {
-    code: 'ku', dir: 'rtl', space: 'بۆشایی', placeholder: 'لێرە بنووسە…',
-    // Combined Kurdish (Sorani) and Luri Arabic-derived character inventory.
-    rows: ['ق و ە ر ڕ ت ی ێ ئ ۆ پ', 'ا س ش د ف گ ھ ژ ک ل ڵ', 'ز خ ج چ ڤ ب ن م ح ع غ', 'ڴ ۊ ه'].map(words),
+    code: 'ku', dir: 'rtl', placeholder: 'لێرە بنووسە…',
+    // QWERTY physical positions. Long-press exposes dialectal, IPA and Latin counterparts.
+    rows: ['ق و ە ر ت ی ێ ح ۆ پ', 'ا س د ف گ ه ژ ک ل', 'ز خ چ ڤ ب ن م'].map(words),
     own: words('پ چ ڕ ژ ڤ گ ڵ ە ۆ ێ ڴ ۊ'),
     alts: {
-      'ا':['آ','أ','إ','a','â','ā'], 'ب':['b'], 'پ':['p'], 'ت':['t'], 'ج':['c','j'], 'چ':['ç','tʃ'],
-      'ح':['ħ','ḥ','h'], 'خ':['x','χ'], 'د':['d'], 'ر':['r','ř','ɾ'], 'ڕ':['ř','ɾ'], 'ز':['z'],
-      'ژ':['j','ž','ʒ'], 'س':['s'], 'ش':['ş','ʃ'], 'ع':['ʔ','ʕ','ء'], 'غ':['ɣ','γ'], 'ف':['f'],
-      'ڤ':['v','w','ʋ'], 'ق':['q'], 'ک':['k'], 'ك':['ک'], 'گ':['g'], 'ڴ':['ğ'], 'ل':['l'],
-      'ڵ':['ł','ɫ','ɬ'], 'م':['m'], 'ن':['n'], 'و':['w','u','û'], 'ۊ':['ʊ','u'], 'ه':['h'],
-      'ھ':['ه'], 'ی':['y','i','î','j'], 'ي':['ی'], 'ە':['e'], 'ێ':['ê'], 'ۆ':['o','ô'], 'ئ':['ء']
+      'ا':['a','â','ā','آ','أ','إ'], 'ب':['b'], 'پ':['p','pʰ'],
+      'ت':['t','tʰ','ṭ'], 'ج':['j','dʒ','ǰ'], 'چ':['ç','c','tʃ','tʃʰ'],
+      'ح':['ḥ','ħ','h'], 'خ':['x','χ'], 'د':['d','dʰ','ḍ'],
+      'ر':['r','ɾ','ř'], 'ڕ':['ř','ṛ','r̄','ɾ'], 'ز':['z','ẓ'],
+      'ژ':['j','ž','ʒ'], 'س':['s','ṣ','sˤ'], 'ش':['ş','š','ʃ'],
+      'ع':['ʕ','ʔ','ء'], 'غ':['ğ','ɣ','γ','ʁ'], 'ف':['f'],
+      'ڤ':['v','w','ʋ'], 'ق':['q'], 'ک':['k','kh','kʰ'],
+      'گ':['g','ŋ'], 'ڴ':['ğ','ɣ'], 'ل':['l'], 'ڵ':['ł','ɫ','ɬ','l̥'],
+      'م':['m'], 'ن':['n','ŋ'], 'و':['w','u','û'], 'ۊ':['ʊ','ü','u'],
+      'ه':['h'], 'ی':['y','i','î','j'], 'ە':['e','æ','ə'],
+      'ێ':['ê','ē','eː'], 'ۆ':['o','ô','ö','ō'], 'ئ':['ʔ','ء'],
+      'ھ':['h'], 'ث':['s','θ'], 'ذ':['z','ð'], 'ص':['ṣ','sˤ'],
+      'ض':['ḍ','dˤ'], 'ط':['ṭ','tˤ'], 'ظ':['ẓ','zˤ'], 'ء':['ʔ'],
+      'ڷ':['ʎ'], 'ڭ':['ŋ'], 'ؤ':['w','ʊ']
     },
     keys: {
-      KeyQ:['ق'], KeyW:['و'], KeyE:['ە','ێ'], KeyR:['ر','ڕ'], KeyT:['ت'], KeyY:['ی'], KeyU:['ئ'], KeyI:['ح','ع'], KeyO:['ۆ'], KeyP:['پ'],
-      KeyA:['ا'], KeyS:['س','ش'], KeyD:['د'], KeyF:['ف','ڤ'], KeyG:['گ','غ'], KeyH:['ھ','ه'], KeyJ:['ژ','ج'], KeyK:['ک'], KeyL:['ل','ڵ'],
-      KeyZ:['ز'], KeyX:['خ'], KeyC:['چ','ج'], KeyV:['ڤ'], KeyB:['ب'], KeyN:['ن'], KeyM:['م'],
-      BracketLeft:['ڴ'], BracketRight:['ۊ'], Semicolon:['؛',':'], Quote:['ء','ع'], Comma:['،','<'], Slash:['/','؟']
+      KeyQ:['ق','پ'], KeyW:['و','ؤ'], KeyE:['ە','ێ'], KeyR:['ر','ڕ'], KeyT:['ت','ط'],
+      KeyY:['ی','ئ'], KeyU:['ۊ','و'], KeyI:['ح','ع'], KeyO:['ۆ','ؤ'], KeyP:['پ','ڤ'],
+      KeyA:['ا','ئ'], KeyS:['س','ش'], KeyD:['د','ض'], KeyF:['ف','ڤ'], KeyG:['گ','غ'],
+      KeyH:['ه','ھ'], KeyJ:['ژ','ج'], KeyK:['ک','ق'], KeyL:['ل','ڵ'],
+      KeyZ:['ز','ظ'], KeyX:['خ','ح'], KeyC:['چ','ج'], KeyV:['ڤ','و'], KeyB:['ب','پ'],
+      KeyN:['ن','ڭ'], KeyM:['م','ڷ'],
+      BracketLeft:['ڴ'], BracketRight:['ۊ'], Semicolon:['؛',':'],
+      Quote:['ء','ع'], Comma:['،','<'], Period:['.','>'], Slash:['/','؟']
     },
-    symbols: ['١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠', '. ، ؟ ! : ؛ \' " - ـ', '( ) « » @ # % / + = *', 'َ ِ ُ ّ ْ ً ٌ ٍ'].map(words)
+    symbols: ['١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠', 'ء آ أ إ ث ذ ص ض ط ظ', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð', 'ؽ ۋ ۉ ۏ ؤ ٱ ݩ ڳ ڒ ڌ', 'لٛ اٛ کٛ اْ'].map(words)
   },
   latin: {
-    code: 'ku-Latn', dir: 'ltr', space: 'Space', placeholder: 'Start writing here…',
-    // Combined Kurmanji and Luritin Latin inventory.
-    rows: ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m', 'â ç ê ğ î ł ô ř ş û ž'].map(words),
+    code: 'ku-Latn', dir: 'ltr', placeholder: 'Start writing here…',
+    rows: ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m'].map(words),
     own: words('ç ê î ş û â ğ ł ô ř ž'),
     alts: {
-      a:['â','á','ā'], e:['ê','é','ē','ə'], i:['î','í','Ī'], o:['ô','ó','ö'], u:['û','ú','ü','ʊ'],
-      c:['ç'], s:['ş','ʃ'], j:['ʒ','ž'], g:['ğ','ɣ','γ'], l:['ł','ɫ','ɬ'], r:['ř','ɾ'],
-      v:['w','ʋ'], z:['ž'], x:['χ'], h:['ħ','ḥ'], q:['q'],
-      'â':['ā'], 'ê':['ē'], 'î':['Ī'], 'ô':['ō'], 'û':['ū'], 'ř':['ɾ'], 'ž':['ʒ']
+      a:['â','á','ā','ا','ە'], b:['ب'], p:['پ','pʰ'], t:['ت','tʰ','ṭ'],
+      j:['ژ','ج','ǰ','ʒ'], c:['چ','ج','ی','ç','tʃ','tʃʰ'], d:['د','ḍ'],
+      r:['ر','ڕ','ř','ɾ'], ř:['ڕ','r','ɾ'], z:['ز','ẓ'],
+      ž:['ژ','ʒ'], s:['س','ṣ','sˤ'], ş:['ش','š','ʃ'], x:['خ','χ'],
+      ğ:['ڴ','غ','ɣ','γ'], g:['گ'], f:['ف'], v:['ڤ','و','ʋ'],
+      q:['ق'], k:['ک'], l:['ل'], ł:['ڵ','ɫ','ɬ','l̥'],
+      m:['م'], n:['ن','ڭ','ŋ'], w:['و'], u:['و','ۊ','ʊ'],
+      û:['ۊ','و'], i:['ی'], î:['ی','ێ'], e:['ە'],
+      ê:['ێ','ە'], o:['ۆ'], ô:['ۆ'], h:['ه','ح','ħ','ḥ'],
+      'ʕ':['ع'], 'ʔ':['ئ','ء'], 'ŋ':['ڭ','نگ'], 'ʎ':['ڷ'],
+      'ɫ':['ڵ'], 'ɬ':['ڵ'], 'ɾ':['ر'], 'æ':['ە'], 'ə':['ە'],
+      'ɑ':['ا'], 'ɨ':['ی'], 'ü':['ۊ'], 'ö':['ۆ']
     },
     keys: {
       KeyQ:'q',KeyW:'w',KeyE:'e',KeyR:'r',KeyT:'t',KeyY:'y',KeyU:'u',KeyI:'i',KeyO:'o',KeyP:'p',
       KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyG:'g',KeyH:'h',KeyJ:'j',KeyK:'k',KeyL:'l',
       KeyZ:'z',KeyX:'x',KeyC:'c',KeyV:'v',KeyB:'b',KeyN:'n',KeyM:'m',
-      BracketLeft:'â',BracketRight:'ê',Semicolon:'ş',Quote:'î',Backslash:'ç',Comma:'ł',Period:'ô',Slash:'û'
+      BracketLeft:'â',BracketRight:'ê',Semicolon:'ş',Quote:'î',Backslash:'ç',
+      Comma:'ł',Period:'ô',Slash:'û'
     },
-    symbols: ['1 2 3 4 5 6 7 8 9 0', '. , ? ! : ; \' " - _', '( ) « » @ # % / + = *'].map(words)
+    symbols: ['1 2 3 4 5 6 7 8 9 0', 'ç ê î ş û â ğ ł ô ř', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð'].map(words)
   }
 };
 const ZWNJ = '\u200c';
+const TO_LATIN = {'ق':'q','و':'w','ە':'e','ر':'r','ت':'t','ی':'y','ێ':'ê','ح':'ḥ','ۆ':'o','پ':'p','ا':'a','س':'s','د':'d','ف':'f','گ':'g','ه':'h','ھ':'h','ژ':'j','ک':'k','ل':'l','ز':'z','خ':'x','چ':'ç','ڤ':'v','ب':'b','ن':'n','م':'m','ڕ':'ř','ڵ':'ł','ڴ':'ğ','ۊ':'û','ئ':'ʔ','ع':'ʕ','غ':'ɣ'};
+const TO_ARABIC = {'q':'ق','w':'و','e':'ە','r':'ر','t':'ت','y':'ی','u':'و','i':'ی','o':'ۆ','p':'پ','a':'ا','s':'س','d':'د','f':'ف','g':'گ','h':'ه','j':'ژ','k':'ک','l':'ل','z':'ز','x':'خ','c':'چ','v':'ڤ','b':'ب','n':'ن','m':'م','â':'ا','ā':'ا','ê':'ێ','ē':'ێ','î':'ی','ô':'ۆ','ō':'ۆ','û':'ۊ','ç':'چ','ş':'ش','š':'ش','ğ':'ڴ','ł':'ڵ','ř':'ڕ','ž':'ژ','ʒ':'ژ','ɣ':'غ','ḥ':'ح','ħ':'ح','ʕ':'ع','ʔ':'ئ'};
+function toOtherScript(ch) { const map = lang === 'arami' ? TO_LATIN : TO_ARABIC; return [...ch].map(c => map[c] || map[c.toLowerCase()] || c).join(''); }
+
 
 /* ---------- State ---------- */
 const editor = $('editor'), board = $('board'), pop = $('pop');
@@ -57,6 +81,7 @@ const store = {
 let lang = LANGS[store.get('lang')] ? store.get('lang') : 'arami';
 let shift = 0;          // 0 off, 1 next letter, 2 caps lock
 let symbols = false;
+let cross = store.get('cross') === '1';
 const history = [];
 const redoHistory = [];
 let caretStart = 0, caretEnd = 0;
@@ -123,8 +148,7 @@ function changed(){
     ? [...new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(editor.value)].length
     : [...editor.value].length;
   const count = t ? t.split(/\s+/).length : 0;
-  const translations = window.ZAGROS_TRANSLATIONS?.translations || {}; const units = [translations['keyboard.characters'] || 'characters', translations['keyboard.words'] || 'words'];
-  $('count').textContent = `${chars} ${units[0]} · ${count} ${units[1]}`;
+  $('count').textContent = `◈ ${chars} · ¶ ${count}`;
 }
 function insert(text){
   remember();
@@ -180,35 +204,36 @@ function render(){
   const L = LANGS[lang];
   hidePop();
   board.replaceChildren();
+  board.classList.toggle('symbols-mode', symbols);
   const rows = symbols ? L.symbols : L.rows;
   rows.forEach((chars, r) => {
     const row = document.createElement('div'); row.className = 'row';
-    row.dir = 'ltr';   /* physical keyboard order, as on a desktop */
+    row.dir = 'ltr';
     chars.forEach(ch => {
-      const shown = symbols ? ch : cased(ch);
+      const raw = symbols ? ch : cased(ch);
+      const shown = (!symbols && cross) ? toOtherScript(raw) : raw;
       const mark = /\p{M}/u.test(ch);
-      const k = makeKey(mark ? '◌' + ch : shown, () => insert(symbols ? ch : cased(ch)), !symbols && L.own.includes(ch) ? 'own' : '');
-      k.alts = symbols ? [] : (L.alts[ch] || []).map(cased);
+      const k = makeKey(mark ? '◌' + ch : shown, () => insert(symbols ? ch : (cross ? toOtherScript(cased(ch)) : cased(ch))), !symbols && L.own.includes(ch) ? 'own' : '');
+      const variants = [raw, ...(L.alts[ch] || []).map(cased)];
+      k.alts = symbols ? [] : [...new Set(variants.map(v => cross && v !== raw ? toOtherScript(v) : v).filter(v => v !== shown))];
       k.base = shown;
       const h = !symbols && hintFor(ch);
       if (h) { const s = document.createElement('small'); s.textContent = h; k.append(s); }
       row.append(k);
     });
-    const actionRow = symbols ? rows.length - 1 : (L.dir === 'ltr' ? 2 : rows.length - 1);
-    if (r === actionRow) {
+    if (r === 2 && !symbols) {
+      if (L.dir === 'ltr') row.prepend(makeKey('⇧', () => { shift = (shift + 1) % 3; render(); }, 'fn' + (shift ? ' on' : ''), 'Shift'));
       const del = makeKey('⌫', backspace, 'fn', 'Backspace'); del.repeat = true;
-      if (L.dir === 'ltr' && !symbols) row.prepend(makeKey(shift === 2 ? '⇪' : '⇧', () => { shift = (shift + 1) % 3; render(); }, 'fn' + (shift ? ' on' : ''), 'Shift and caps lock'));
       row.append(del);
     }
     board.append(row);
   });
-  const last = document.createElement('div'); last.className = 'row';
-  last.append(makeKey(symbols ? (L.dir === 'rtl' ? 'ابپ' : 'ABC') : '123', () => { symbols = !symbols; render(); }, 'fn', 'Switch letters and numbers'));
-  if (L.dir === 'rtl') last.append(makeKey('نیم‌فاصله', () => insert(ZWNJ), 'fn', 'Zero-width non-joiner'));
-  else last.append(makeKey(',', () => insert(','), 'fn'));
-  last.append(makeKey(L.space, () => insert(' '), 'fn space', 'Space'));
-  last.append(makeKey('.', () => insert('.'), 'fn'));
-  last.append(makeKey('↵', () => insert('\n'), 'fn', 'New line'));
+  const last = document.createElement('div'); last.className = 'row action-row';
+  last.append(makeKey('#+=', () => { symbols = !symbols; render(); }, 'fn compact', 'Symbols'));
+  if (symbols) { const del = makeKey('⌫', backspace, 'fn compact', 'Backspace'); del.repeat = true; last.append(del); }
+  last.append(makeKey('↔', () => insert(ZWNJ), 'fn compact', 'Zero-width non-joiner'));
+  last.append(makeKey('␣', () => insert(' '), 'fn space', 'Space'));
+  last.append(makeKey('↵', () => insert('\n'), 'fn compact', 'New line'));
   board.append(last);
 }
 function setLang(id){
@@ -216,7 +241,9 @@ function setLang(id){
   const L = LANGS[id];
   // Changing textarea direction can move the caret in some browsers. Preserve
   // the logical UTF-16 selection so switching writing systems never relocates it.
-  editor.dir = L.dir; editor.lang = L.code; editor.placeholder = L.placeholder;
+  editor.dir = cross ? (L.dir === 'rtl' ? 'ltr' : 'rtl') : L.dir;
+  editor.lang = cross ? (id === 'arami' ? 'ku-Latn' : 'ku') : L.code;
+  editor.placeholder = L.placeholder;
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-selected', b.dataset.lang === id));
   render();
 }
@@ -294,6 +321,7 @@ editor.addEventListener('keydown', e => {
   let ch;
   if (Array.isArray(v)) ch = e.shiftKey ? v[1] || v[0] : v[0];
   else ch = e.shiftKey !== e.getModifierState('CapsLock') ? upper(v) : v;
+  if (cross) ch = toOtherScript(ch);
   e.preventDefault();
   remember();
   const start = caretStart;
@@ -309,12 +337,23 @@ editor.addEventListener('click', syncSelection);
 
 /* ---------- Toolbar ---------- */
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('cross-script').addEventListener('click', () => {
+  cross = !cross; store.set('cross', cross);
+  const activeLayout = LANGS[lang];
+  editor.dir = cross ? (activeLayout.dir === 'rtl' ? 'ltr' : 'rtl') : activeLayout.dir;
+  editor.lang = cross ? (lang === 'arami' ? 'ku-Latn' : 'ku') : activeLayout.code;
+  $('cross-script').classList.toggle('on', cross);
+  $('cross-script').setAttribute('aria-pressed', String(cross));
+  render();
+});
+$('cross-script').classList.toggle('on', cross);
+$('cross-script').setAttribute('aria-pressed', String(cross));
 $('undo').addEventListener('click', undo);
 $('redo').addEventListener('click', redo);
 $('clear').addEventListener('click', () => { if (!editor.value) return; remember(); editor.value = ''; caretStart = caretEnd = 0; try { editor.setSelectionRange(0, 0); } catch {} changed(); });
 $('copy').addEventListener('click', async () => {
   const b = $('copy');
-  const originalLabel = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copy'] || 'Copy text';
+  const originalLabel = '⧉';
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(editor.value);
@@ -323,15 +362,15 @@ $('copy').addEventListener('click', async () => {
       editor.focus(); editor.select();
       const copied = document.execCommand('copy');
       if (!copied) {
-        b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copyFallback'] || 'Press Ctrl+C';
+        b.textContent = '⌁';
         return; // Keep the text selected so the user can complete the copy manually.
       }
       editor.setSelectionRange(savedStart, savedEnd);
       caretStart = savedStart; caretEnd = savedEnd;
     }
-    b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copied'] || 'Copied';
+    b.textContent = '✓';
   } catch {
-    b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copyFallback'] || 'Press Ctrl+C';
+    b.textContent = '⌁';
     editor.focus(); editor.select();
   }
   setTimeout(() => { b.textContent = originalLabel; }, 1800);
@@ -349,8 +388,8 @@ document.addEventListener('zagros:translations-ready', event => {
   const pack = event.detail || {};
   const t = pack.translations || {};
   const copy = $('copy');
-  if (copy) copy.textContent = t['keyboard.copy'] || 'Copy text';
-  if ($('redo')) $('redo').textContent = t['keyboard.redo'] || 'Redo';
+  if (copy) copy.textContent = '⧉';
+  if ($('redo')) $('redo').textContent = '↷';
   const editor = $('editor');
   if (editor) editor.placeholder = t['keyboard.placeholder'] || 'Start writing here…';
   if ($('locale') && pack.code) $('locale').value = pack.code;

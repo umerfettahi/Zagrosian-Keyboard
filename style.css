@@ -302,5 +302,90 @@ html,body,button,input,select,textarea,option,.key,.pop,.art-word,.lang-glyph,.s
 
 
 /* Global typography: one typeface across every page and interface component. */
-:root { --global-font: "Noto Sans Arabic", sans-serif; }
+:root { --global-font: "Noto Sans Arabic", sans-serif; --display: var(--global-font); --body: var(--global-font); }
 html, body, body *, body *::before, body *::after { font-family: var(--global-font) !important; }
+
+
+/* Research resource: legible, source-forward tables and responsive cards. */
+.research-page { max-width: 980px; }
+.research-page h1 { max-width: 850px; }
+.research-page h2 { margin: 42px 0 12px; }
+.research-page h3 { margin: 0 0 10px; }
+.research-notice { margin: 28px 0; }
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--tray); border-radius: 12px; background: var(--surface); }
+.sound-table { width: 100%; min-width: 690px; border-collapse: collapse; font-size: 13px; line-height: 1.65; }
+.sound-table th, .sound-table td { padding: 12px 14px; border-bottom: 1px solid var(--tray); text-align: left; vertical-align: top; }
+.sound-table th { background: var(--surface2); color: var(--fg); font-weight: 700; }
+.sound-table tr:last-child td { border-bottom: 0; }
+.sound-table td:nth-child(2) { white-space: nowrap; font-weight: 650; letter-spacing: .02em; }
+.research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0 28px; }
+.research-grid .reference-entry, .source-list .reference-entry { min-width: 0; }
+.sound-run { font-size: 16px; line-height: 2; overflow-wrap: anywhere; color: var(--oak); }
+.source-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.source-list .reference-entry { padding: 18px; border: 1px solid var(--tray); border-radius: 12px; background: var(--surface); }
+.source-list h3 { font-size: 15px; line-height: 1.45; }
+.source-list p { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.source-list a { text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 3px; }
+.source-list a:hover { color: var(--accent); }
+.reference-meta { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+/* Distraction-free keyboard workspace: mobile-first and strictly viewport-width. */
+html, body { max-width: 100%; overflow-x: clip; }
+.keyboard-only { width: 100%; max-width: 760px; margin: 0 auto; padding: max(8px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)); }
+.keyboard-app-shell { min-height: 100svh; display: flex; align-items: center; }
+.keyboard-page { width: 100%; min-width: 0; }
+.keyboard-card { width: 100%; min-width: 0; padding: 10px; border-radius: 14px; }
+.keyboard-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.keyboard-topbar .app-preferences { display: flex; align-items: center; gap: 7px; }
+.keyboard-toolbar { display: flex; align-items: center; gap: 5px; }
+.icon-btn { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid var(--tray); border-radius: 9px; background: var(--surface2); color: var(--fg); font-size: 21px; line-height: 1; }
+.icon-btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.icon-btn.on { background: var(--oak); color: white; border-color: var(--oak); }
+.keyboard-card .langs { margin: 0 0 9px; gap: 7px; }
+.keyboard-card .langs button { min-height: 38px; padding: 7px 10px; align-items: center; justify-content: center; }
+.keyboard-card .langs b { font-size: 13px; }
+.keyboard-card .paper { border-radius: 10px; }
+.keyboard-card textarea { min-height: clamp(82px, 19svh, 145px); max-height: 28svh; resize: vertical; padding: 12px; font-size: clamp(19px, 5vw, 24px); line-height: 1.7; overflow-wrap: anywhere; }
+.keyboard-card .bar { min-height: 38px; padding: 5px 8px; gap: 8px; }
+.keyboard-card #count { font-size: 11px; font-variant-numeric: tabular-nums; }
+.icon-actions { display: flex; align-items: center; gap: 7px; }
+.icon-check { width: 30px; height: 30px; display: grid; place-items: center; position: relative; border: 1px solid var(--tray); border-radius: 8px; background: var(--surface2); color: var(--muted); font-size: 17px; }
+.icon-check input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.icon-check:has(input:checked) { color: var(--accent); border-color: var(--accent); }
+.keyboard-card .board { width: 100%; min-width: 0; margin-top: 9px; padding: 6px; gap: 6px; border-radius: 10px; overflow: hidden; }
+.keyboard-card .row { width: 100%; min-width: 0; gap: clamp(2px, 1vw, 5px); }
+.keyboard-card .key { flex: 1 1 0; min-width: 0; height: clamp(39px, 10.5vw, 55px); padding: 0 1px; border-radius: 6px; font-size: clamp(14px, 4.1vw, 21px); line-height: 1; box-shadow: 0 2px 0 var(--edge); overflow: hidden; }
+.keyboard-card .key small { font-size: 8px; left: 3px; bottom: 1px; }
+.keyboard-card .key.fn { flex: 0 0 10%; min-width: 0; font-size: 16px; }
+.keyboard-card .key.compact { flex: 0 0 11%; }
+.keyboard-card .key.space { flex: 1 1 auto; }
+.keyboard-card .action-row .key { height: 40px; }
+.keyboard-card .key:focus-visible, .icon-btn:focus-visible, .keyboard-card .langs button:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.pop { max-width: calc(100vw - 12px); flex-wrap: wrap; }
+.pop button { min-width: 36px; height: 42px; }
+.keyboard-card .locale-control select { max-width: 94px; }
+@media (min-width: 600px) {
+  .keyboard-only { padding: 18px; }
+  .keyboard-card { padding: 16px; }
+  .keyboard-card .board { padding: 10px; gap: 8px; }
+  .keyboard-card .key { height: 54px; font-size: 21px; }
+  .keyboard-card .key.fn { flex-basis: 9%; }
+  .keyboard-card .action-row .key { height: 46px; }
+}
+@media (max-width: 380px) {
+  .keyboard-only { padding-left: 6px; padding-right: 6px; }
+  .keyboard-card { padding: 7px; }
+  .keyboard-toolbar { gap: 3px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .keyboard-card .board { padding: 4px; gap: 5px; }
+  .keyboard-card .key { height: 39px; font-size: 14px; }
+}
+
+/* One global font family on every page, including controls and generated keyboard keys. */
+:root { --global-font: "Noto Sans Arabic", sans-serif; --display: var(--global-font); --body: var(--global-font); }
+html, body, body *, body *::before, body *::after {
+  font-family: var(--global-font) !important;
+}
+
+.keyboard-card .board.symbols-mode { gap: 4px; }
+.keyboard-card .board.symbols-mode .key { height: clamp(31px, 8vw, 40px); font-size: clamp(12px, 3.6vw, 17px); }

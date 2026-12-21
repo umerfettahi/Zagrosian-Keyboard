@@ -15,22 +15,35 @@
 <div class="site-shell keyboard-only keyboard-app-shell">
   <main id="home">
     <section class="keyboard-page" id="workspace">
-      <div class="app-card">
-        <div class="app-card-top"><div class="app-preferences"><label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option></select></label><button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme" title="Toggle theme">◐</button></div><div class="app-card-title"><span class="live-dot"></span><span data-i18n="keyboard.title">Zagrosian Keyboard</span></div><span class="privacy-note"><span aria-hidden="true">⌑</span> <span data-i18n="keyboard.privacy">Your text stays on this device</span></span></div>
+      <div class="app-card keyboard-card">
+        <div class="keyboard-topbar">
+          <div class="app-preferences">
+            <label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option></select></label>
+            <button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+          </div>
+          <div class="keyboard-toolbar" role="toolbar" aria-label="Text editing">
+            <button type="button" class="icon-btn" id="cross-script" aria-label="Toggle alternate script input" title="Alternate script">⇄</button>
+            <button type="button" class="icon-btn" id="undo" aria-label="Undo" title="Undo">↶</button>
+            <button type="button" class="icon-btn" id="redo" aria-label="Redo" title="Redo">↷</button>
+            <button type="button" class="icon-btn" id="clear" aria-label="Clear text" title="Clear">×</button>
+            <button type="button" class="icon-btn primary" id="copy" aria-label="Copy text" title="Copy">⧉</button>
+          </div>
+        </div>
         <div class="langs" role="tablist" aria-label="Writing system" data-i18n-aria="keyboard.system">
-          <button type="button" role="tab" data-lang="arami"><b>Arami</b><span data-i18n="keyboard.arami">Arabic-derived script · RTL</span></button>
-          <button type="button" role="tab" data-lang="latin"><b>Latin</b><span data-i18n="keyboard.latin">Latin script · LTR</span></button>
+          <button type="button" role="tab" data-lang="arami"><b>Arami</b></button>
+          <button type="button" role="tab" data-lang="latin"><b>Latin</b></button>
         </div>
         <section class="paper">
-          <textarea id="editor" rows="6" spellcheck="false" aria-label="Your text" data-i18n-aria="keyboard.editor" data-i18n-placeholder="keyboard.placeholder"></textarea>
-          <div class="bar"><span id="count" aria-live="polite"></span><div class="actions">
-            <label class="check"><input type="checkbox" id="sound"><span data-i18n="keyboard.sound">Key sound</span></label>
-            <label class="check" id="native-label"><input type="checkbox" id="native"><span data-i18n="keyboard.device">Device keyboard</span></label>
-            <button type="button" class="btn" id="undo" data-i18n="keyboard.undo">Undo</button><button type="button" class="btn" id="redo" data-i18n="keyboard.redo">Redo</button><button type="button" class="btn" id="clear" data-i18n="keyboard.clear">Clear</button><button type="button" class="btn primary" id="copy" data-i18n="keyboard.copy">Copy text</button>
-          </div></div>
+          <textarea id="editor" rows="4" spellcheck="false" aria-label="Your text" data-i18n-aria="keyboard.editor" data-i18n-placeholder="keyboard.placeholder"></textarea>
+          <div class="bar">
+            <span id="count" aria-live="polite"></span>
+            <div class="actions icon-actions">
+              <label class="icon-check" title="Key sound"><input type="checkbox" id="sound" aria-label="Key sound"><span aria-hidden="true">♫</span></label>
+              <label class="icon-check" id="native-label" title="Device keyboard"><input type="checkbox" id="native" aria-label="Device keyboard"><span aria-hidden="true">⌨</span></label>
+            </div>
+          </div>
         </section>
         <section class="board" id="board" dir="ltr" role="group" aria-label="On-screen keyboard"></section>
-        <div class="keyboard-hint"><span class="hint-icon">i</span><p data-i18n="keyboard.hint">Hold a key to see alternative forms. The small Latin label shows its physical keyboard key.</p></div>
       </div>
     </section>
   </main>

@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a problem with the keyboard or website
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Android, Chrome on Windows, etc.
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Affected keyboard tab
+      options:
+        - Arami script
+        - Latin script
+        - Both scripts
+        - Website / navigation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true

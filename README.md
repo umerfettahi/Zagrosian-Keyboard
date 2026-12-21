@@ -34,8 +34,8 @@ git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
 
 ## Features
 
-- Combined Kurdish and Luri character inventories in Arami and Latin layouts.
-- On-screen and physical-keyboard input.
+- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arami and Latin layouts; related Zazaki and Gorani sounds are documented with classification notes.
+- QWERTY on-screen and physical-keyboard input, cross-script output mode, long-press alternatives and an IPA/special-character layer.
 - Long-press alternatives for supported characters.
 - Undo and redo, grapheme-aware backspace, clear, reliable copy fallback, optional key sound and light/dark theme.
 - English and Persian interface languages (Kurdish and Luri translation files are retained but not selectable).
@@ -130,3 +130,12 @@ Supported interface locale files live in `locales/`: `en.json`, `fa.json`,
 ## Interface languages
 
 The public interface currently exposes **English** and **Persian** only. Kurdish and Luri locale JSON files are retained in `locales/` for possible future reactivation, but they are not selectable.
+
+
+## Linguistic inventory and sources
+
+`references.html` documents the Kurdish variety scope, peripheral and dialect-specific sounds, Luri phonology, the Keyman Paprik Northern Luri layout, and the project-supplied Luritin alphabet. It distinguishes phonemes, phonetic variants, orthographic letters and project-specific input conventions. It does not claim that every listed sound occurs in every dialect.
+
+The Paprik character layer is based on the published Keyman keyboard source. The Luritin list is based on project-supplied material and is not presented as a universal Luri standard. Kurdish dialect inventories are summarized from the cited phonological and dialectological sources; dialect-specific claims should be checked against the cited variety and locality.
+
+On `keyboard.html`, the ⇄ control toggles the main QWERTY key output to the other writing system. Long-press alternatives expose corresponding forms and extended IPA symbols. This is a practical entry aid, not a fully reversible transliteration engine.
