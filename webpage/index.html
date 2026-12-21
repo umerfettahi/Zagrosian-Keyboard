@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<meta name="description" content="Zagrosian Keyboard is an open-source writing tool bringing Kurdish and Luri character inventories together in Arami and Latin scripts.">
+<title data-i18n="page.home.title">Zagrosian Keyboard — A place to write</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-shell home-shell">
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Zagrosian Keyboard home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 34"><path d="M2 30 13 17l6 6L29 5l8 13 4-5 5 17"/><path d="M4 30h40"/></svg></span><span>Zagrosian<span class="brand-light"> Keyboard</span></span></a>
+    <div class="nav-right"><nav class="site-links" aria-label="Main navigation"><a href="about.html" data-i18n="nav.about">About</a><a href="contribute.html" data-i18n="nav.contribute">Contribute</a><a href="references.html" data-i18n="nav.references">References</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="https://github.com/umerfettahi/Zagrosian-Keyboard" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a></nav><button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme" title="Toggle theme">◐</button><label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option><option value="ckb">کوردی (سۆرانی)</option><option value="lrc">لۊری</option></select></label></div>
+  </header>
+  <main>
+    <section class="home-hero">
+      <div class="home-copy">
+        <div class="eyebrow" data-i18n="home.eyebrow"><span class="eyebrow-dot"></span> AN OPEN WRITING TOOL FOR THE ZAGROS</div>
+        <h1 data-i18n="home.title">Make room for<br><em>the way we write.</em></h1>
+        <p class="home-lede" data-i18n="home.lede">Zagrosian Keyboard brings Kurdish and Luri character inventories together in two writing systems — Arami and Latin — in one practical, browser-based keyboard.</p>
+        <div class="home-actions"><a class="home-cta" href="keyboard.html"><span data-i18n="home.open">Open the keyboard</span> <span aria-hidden="true">→</span></a><a class="home-secondary" href="about.html" data-i18n="home.learn">Learn about the project</a></div>
+        <p class="home-note" data-i18n="home.note">Free to use · Open source · Works on phones and computers</p>
+      </div>
+      <aside class="preview-wrap" aria-label="Keyboard preview">
+        <div class="preview-heading"><span data-i18n="home.preview">KEYBOARD PREVIEW</span><span>AR​AMI / LATIN</span></div>
+        <div class="preview-tabs" role="tablist" aria-label="Preview writing system">
+          <button type="button" class="active" role="tab" aria-selected="true" data-preview-layout="arami">Arami</button>
+          <button type="button" role="tab" aria-selected="false" data-preview-layout="latin">Latin</button>
+        </div>
+        <label class="sr-only" for="preview-editor" data-i18n="home.preview.input">Try the keyboard preview</label>
+        <textarea class="preview-paper" id="preview-editor" rows="2" placeholder="Try a few characters…" data-i18n-placeholder="home.preview.placeholder" dir="rtl"></textarea>
+        <div class="preview-board" id="preview-board" aria-label="Interactive keyboard preview"></div>
+        <div class="preview-foot"><span class="preview-dot"></span><span data-i18n="home.preview.caption">Select a script and tap a key to try it.</span><button type="button" class="preview-clear" id="preview-clear" data-i18n="home.preview.clear">Clear</button></div>
+      </aside>
+    </section>
+    <section class="home-principles">
+      <div><span class="principle-no">01</span><h2 data-i18n="home.principle1.title">Two writing systems</h2><p data-i18n="home.principle1.text">Switch between Arami and Latin layouts without separating the keyboard by language or dialect.</p></div>
+      <div><span class="principle-no">02</span><h2 data-i18n="home.principle2.title">Made for everyday use</h2><p data-i18n="home.principle2.text">Type with the on-screen keys or your physical keyboard, then copy your text when it is ready.</p></div>
+      <div><span class="principle-no">03</span><h2 data-i18n="home.principle3.title">Built in the open</h2><p data-i18n="home.principle3.text">The project is developed in public. Linguistic corrections, thoughtful feedback and code contributions are welcome.</p></div>
+    </section>
+    <section class="home-bottom"><div><div class="eyebrow" data-i18n="home.bottom.eyebrow">START WRITING</div><h2 data-i18n="home.bottom.title">Your keyboard is ready.</h2><p data-i18n="home.bottom.text">Open the focused workspace. No project pages or extra content there — just the keyboard and the tools you need to write.</p></div><a class="home-cta" href="keyboard.html"><span data-i18n="home.bottom.cta">Go to keyboard</span> <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer class="site-footer"><span>© <span id="year">2026</span> Zagrosian Keyboard · An independent community project.</span><nav aria-label="Footer navigation"><a href="keyboard.html" data-i18n="nav.keyboard">Keyboard</a><a href="about.html" data-i18n="nav.about">About</a><a href="contribute.html" data-i18n="nav.contribute">Contribute</a><a href="references.html" data-i18n="nav.references">References</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="privacy.html" data-i18n="nav.privacy">Privacy</a><a href="README.md" data-i18n="nav.docs">Documentation</a><a href="https://github.com/umerfettahi/Zagrosian-Keyboard" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a></nav></footer>
+</div>
+<script src="site.js"></script>
+<script src="preview.js"></script>
+</body></html>

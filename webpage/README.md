@@ -1,0 +1,121 @@
+# Zagrosian Keyboard
+
+Finally, the Zagrosian Residents' United Keyboard.
+
+A responsive, keyboard-first writing tool combining Kurdish and Luri character inventories in two writing-system layouts. It runs as a static website and can be hosted with GitHub Pages.
+
+## Repository
+
+- **Source:** https://github.com/umerfettahi/Zagrosian-Keyboard
+- **Issues:** https://github.com/umerfettahi/Zagrosian-Keyboard/issues
+- **Pull requests:** https://github.com/umerfettahi/Zagrosian-Keyboard/pulls
+- **License:** GPL-3.0 (the repository already contains `LICENSE`)
+
+Clone with GitHub CLI:
+
+```bash
+gh repo clone umerfettahi/Zagrosian-Keyboard
+```
+
+Or with Git over SSH:
+
+```bash
+git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
+```
+
+## Project pages
+
+- `index.html` — keyboard workspace with two script tabs: Arami and Latin.
+- `about.html` — project purpose and design principles.
+- `contribute.html` — contribution guidance and GitHub workflow.
+- `contact.html` — support and issue-reporting guidance.
+- `privacy.html` — local storage and third-party font disclosure.
+- `404.html` — custom not-found page for GitHub Pages.
+
+## Features
+
+- Combined Kurdish and Luri character inventories in Arami and Latin layouts.
+- On-screen and physical-keyboard input.
+- Long-press alternatives for supported characters.
+- Undo, clear, copy, optional key sound and light/dark theme.
+- English, Persian, Kurdish and Luri interface translations.
+- Browser-local draft and preference storage; no project backend.
+- Unicode font stack using Noto Sans for Latin/IPA and Noto Sans Arabic/Noto Naskh Arabic for Arabic-derived text, with system fallbacks.
+
+## Run locally
+
+Open `index.html` in a modern browser. No build step or package manager is required.
+
+## Deploy with GitHub Pages
+
+1. Push the website files to the repository's `master` branch (or your chosen publishing branch).
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select `master` and `/ (root)`, then save.
+5. Wait for the Pages deployment to finish. GitHub will display the published URL in Settings → Pages.
+
+All internal site navigation uses relative links, so the pages work on a GitHub Pages project-site URL.
+
+## Fonts
+
+The site requests Noto Sans, Noto Sans Arabic, Noto Naskh Arabic and Noto Sans Symbols 2 from Google Fonts. Latin/IPA glyphs use Noto Sans; Arabic-script glyphs prefer Noto Sans Arabic and Noto Naskh Arabic. Local system fonts are fallbacks if the remote font service is unavailable. Since coverage of less-common regional letters can vary by font release and device, verify the full Luri and Kurdish character inventory on target browsers before publishing; a font fallback may still be used for individual glyphs.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) or the [contribution page](contribute.html). To report a bug or linguistic correction, use [GitHub Issues](https://github.com/umerfettahi/Zagrosian-Keyboard/issues/new). For code changes, submit a [Pull Request](https://github.com/umerfettahi/Zagrosian-Keyboard/compare).
+
+## Privacy
+
+See [privacy.html](privacy.html). Draft text and preferences are stored in browser local storage. The project does not operate a server-side text store.
+
+
+## Pages
+
+- `index.html` — project introduction and a small keyboard preview.
+- `keyboard.html` — dedicated, distraction-free keyboard workspace.
+- `about.html`, `contribute.html`, `contact.html`, `privacy.html` — supporting project pages.
+
+
+## Interface translations
+
+All public interface text is stored in editable JSON files under `locales/`:
+
+- `locales/en.json` — English (source language)
+- `locales/fa.json` — Persian
+- `locales/ckb.json` — Central Kurdish / Sorani
+- `locales/lrc.json` — Luri (project wording; native-speaker review is welcome)
+
+To add or improve a translation, edit the `translations` object in the relevant JSON file. Keep the existing keys unchanged; add the same key to every locale file when new interface text is introduced. The site loads these files at runtime, so translations can be edited without changing page markup or JavaScript.
+
+The language selector applies to the homepage, project pages and keyboard workspace. The Arami and Latin keyboard tabs are writing-system tabs and are not changed by the interface language.
+
+
+## References and community links
+
+The `references.html` page documents the project's supplied alphabet reference and selected linguistic/Unicode research. The social account URLs are intentionally kept separate in `community-links.json`, so maintainers can update official developer and project Instagram/Telegram links without editing page markup. Leave unknown links empty; the page will show a translated “not added yet” note.
+
+The `locales/` JSON files contain the page's interface translations, including the References page. Keep the same translation keys in every locale file when editing translations.
+
+## Interface translations
+
+The interface is translated from the JSON files in `locales/`:
+
+- `locales/en.json` — English
+- `locales/fa.json` — Persian
+- `locales/ckb.json` — Sorani Kurdish
+- `locales/lrc.json` — Luri
+
+Each file uses the same `translations` keys. When adding or changing interface copy, update all four files and keep the key names identical. The language selector and colour theme preference are stored in browser local storage and are shared by the homepage, keyboard and information pages on the same site origin.
+
+The homepage keyboard preview is interactive: visitors can switch between Arami and Latin, type into the preview field, insert characters by clicking preview keys, and clear the preview text. The full keyboard remains on `keyboard.html`.
+
+
+## Shared interface preferences
+
+The interface language and colour theme are shared across every page on the same
+origin. `site.js` stores them as `zagrosian:locale` and `zagrosian:theme` in
+local storage, applies them on page load, and synchronises open tabs with the
+`BroadcastChannel` API (with the browser `storage` event as a fallback).
+
+Supported interface locale files live in `locales/`: `en.json`, `fa.json`,
+`ckb.json`, and `lrc.json`. Edit the JSON values without changing their keys.

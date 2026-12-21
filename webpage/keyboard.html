@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<meta name="description" content="A simple, responsive Zagrosian keyboard. Write and copy text on your phone or computer.">
+<title data-i18n="page.keyboard.title">Keyboard · Zagrosian Keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="site-shell keyboard-only keyboard-app-shell">
+  <main id="home">
+    <section class="keyboard-page" id="workspace">
+      <div class="app-card">
+        <div class="app-card-top"><div class="app-preferences"><label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option><option value="ckb">کوردی (سۆرانی)</option><option value="lrc">لۊری</option></select></label><button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme" title="Toggle theme">◐</button></div><div class="app-card-title"><span class="live-dot"></span><span data-i18n="keyboard.title">Zagrosian Keyboard</span></div><span class="privacy-note"><span aria-hidden="true">⌑</span> <span data-i18n="keyboard.privacy">Your text stays on this device</span></span></div>
+        <div class="langs" role="tablist" aria-label="Writing system" data-i18n-aria="keyboard.system">
+          <button type="button" role="tab" data-lang="arami"><b>Arami</b><span data-i18n="keyboard.arami">Arabic-derived script · RTL</span></button>
+          <button type="button" role="tab" data-lang="latin"><b>Latin</b><span data-i18n="keyboard.latin">Latin script · LTR</span></button>
+        </div>
+        <section class="paper">
+          <textarea id="editor" rows="6" spellcheck="false" aria-label="Your text" data-i18n-aria="keyboard.editor" data-i18n-placeholder="keyboard.placeholder"></textarea>
+          <div class="bar"><span id="count" aria-live="polite"></span><div class="actions">
+            <label class="check"><input type="checkbox" id="sound"><span data-i18n="keyboard.sound">Key sound</span></label>
+            <label class="check" id="native-label"><input type="checkbox" id="native"><span data-i18n="keyboard.device">Device keyboard</span></label>
+            <button type="button" class="btn" id="undo" data-i18n="keyboard.undo">Undo</button><button type="button" class="btn" id="clear" data-i18n="keyboard.clear">Clear</button><button type="button" class="btn primary" id="copy" data-i18n="keyboard.copy">Copy text</button>
+          </div></div>
+        </section>
+        <section class="board" id="board" dir="ltr" aria-label="On-screen keyboard"></section>
+        <div class="keyboard-hint"><span class="hint-icon">i</span><p data-i18n="keyboard.hint">Hold a key to see alternative forms. The small Latin label shows its physical keyboard key.</p></div>
+      </div>
+    </section>
+  </main>
+
+</div>
+<div class="pop" id="pop" hidden></div>
+<script src="site.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
