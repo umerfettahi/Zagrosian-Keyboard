@@ -3,7 +3,7 @@
 
   const LOCALE_KEY = 'zagrosian:locale';
   const THEME_KEY = 'zagrosian:theme';
-  const SUPPORTED = ['en', 'fa', 'ckb', 'lrc'];
+  const SUPPORTED = ['en', 'fa'];
   const root = document.documentElement;
   const selector = document.getElementById('locale');
   const scriptUrl = document.currentScript && document.currentScript.src
