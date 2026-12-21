@@ -25,7 +25,7 @@ git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
 
 ## Project pages
 
-- `index.html` — keyboard workspace with two script tabs: Arami and Latin.
+- `index.html` — project introduction and keyboard preview.
 - `about.html` — project purpose and design principles.
 - `contribute.html` — contribution guidance and GitHub workflow.
 - `contact.html` — support and issue-reporting guidance.
@@ -37,14 +37,20 @@ git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
 - Combined Kurdish and Luri character inventories in Arami and Latin layouts.
 - On-screen and physical-keyboard input.
 - Long-press alternatives for supported characters.
-- Undo, clear, copy, optional key sound and light/dark theme.
-- English, Persian, Kurdish and Luri interface translations.
+- Undo and redo, grapheme-aware backspace, clear, reliable copy fallback, optional key sound and light/dark theme.
+- English and Persian interface languages (Kurdish and Luri translation files are retained but not selectable).
 - Browser-local draft and preference storage; no project backend.
-- Unicode font stack using Noto Sans for Latin/IPA and Noto Sans Arabic/Noto Naskh Arabic for Arabic-derived text, with system fallbacks.
+- One primary webfont, Noto Sans Arabic, used consistently for Latin and Arabic-derived writing; system sans-serif fallbacks remain available.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or package manager is required.
+The interface loads translation JSON files at runtime, so serve the folder over HTTP rather than opening `index.html` directly with `file://`.
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser. No build step or package manager is required.
 
 ## Deploy with GitHub Pages
 
@@ -58,7 +64,7 @@ All internal site navigation uses relative links, so the pages work on a GitHub 
 
 ## Fonts
 
-The site requests Noto Sans, Noto Sans Arabic, Noto Naskh Arabic and Noto Sans Symbols 2 from Google Fonts. Latin/IPA glyphs use Noto Sans; Arabic-script glyphs prefer Noto Sans Arabic and Noto Naskh Arabic. Local system fonts are fallbacks if the remote font service is unavailable. Since coverage of less-common regional letters can vary by font release and device, verify the full Luri and Kurdish character inventory on target browsers before publishing; a font fallback may still be used for individual glyphs.
+The site requests only Noto Sans Arabic from Google Fonts and uses it consistently across the interface and keyboard. A generic system sans-serif is retained as a fallback if the font service is unavailable. Verify the full regional character inventory on target browsers: coverage of less-common letters can vary by font release and device.
 
 ## Contributing
 
@@ -119,3 +125,23 @@ local storage, applies them on page load, and synchronises open tabs with the
 
 Supported interface locale files live in `locales/`: `en.json`, `fa.json`,
 `ckb.json`, and `lrc.json`. Edit the JSON values without changing their keys.
+
+
+## Interface languages
+
+The public interface currently exposes **English** and **Persian** only. Kurdish and Luri locale JSON files are retained in `locales/` for possible future reactivation, but they are not selectable.
+
+## Community polls (Supabase setup)
+
+The poll pages are `polls.html` (public voting) and `admin.html` (administrator dashboard). They require a Supabase project; GitHub Pages alone cannot securely store shared votes or protect administrator actions.
+
+1. Create a Supabase project and enable **Anonymous Sign-Ins** under Authentication → Providers. This lets visitors vote without creating an account; each anonymous browser identity can vote once per poll.
+2. In the Supabase SQL Editor, run all statements in `supabase-polls.sql`.
+3. Create the administrator's account in Supabase Authentication (email/password).
+4. Copy that account's user UUID from Authentication → Users. Replace `ADMIN_USER_UUID` in the final example comment in the SQL file and run that `insert into public.poll_admins ...` statement. Do not grant admin access to ordinary users.
+5. Put the Supabase Project URL and public anon key in `supabase-config.js`. The anon key is intended for browser use; **never** put a service-role key in this file.
+6. Commit and deploy the files. Open `polls.html` to vote and `admin.html` to sign in and manage polls.
+
+The administrator can create, edit, publish/unpublish, and delete polls, with 2–8 options and optional Persian question text. Results can be made public or hidden. Supabase Row Level Security restricts poll management to UUIDs listed in `poll_admins`, and restricts each voter to one vote per poll. Anonymous voter identity is browser/session based and is not a strong identity check; users may be able to vote again from another browser or after clearing their auth storage. For stronger identity assurance, require verified accounts instead.
+
+The Supabase project URL and anon key are intentionally blank in `supabase-config.js`. The poll service will display a setup message until the project is configured.

@@ -162,6 +162,7 @@
     "page.references.title": "سەرچاوەکان · کیبۆردی زاگرۆسی",
     "home.preview.input": "تاقیکردنەوەی پێشبینینی کیبۆرد",
     "home.preview.placeholder": "چەند پیتێک تاقی بکەرەوە…",
-    "home.preview.clear": "پاککردنەوە"
+    "home.preview.clear": "پاککردنەوە",
+    "keyboard.redo": "دووبارەکردنەوە"
   }
 }

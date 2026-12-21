@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e9"><meta name="description" content="Community polls for the Zagrosian Keyboard project.">
+<title>Community polls · Zagrosian Keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="site-shell">
+<header class="nav"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>Zagrosian<span class="brand-light"> Keyboard</span></span></a>
+<div class="nav-right"><nav class="site-links"><a href="keyboard.html">Keyboard</a><a href="about.html">About</a><a href="polls.html" aria-current="page">Community polls</a></nav><button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme">◐</button><label class="locale-control"><span class="sr-only">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option></select></label></div></header>
+<main class="page-main poll-page"><div class="page-kicker" data-en="COMMUNITY INPUT" data-fa="دیدگاه جامعه">COMMUNITY INPUT</div>
+<h1 data-en="Community polls" data-fa="نظرسنجی‌های جامعه">Community polls</h1>
+<p class="page-lede" data-en="Share your opinion on questions raised by the project administrator." data-fa="درباره پرسش‌هایی که مدیر پروژه مطرح می‌کند، نظر بدهید.">Share your opinion on questions raised by the project administrator.</p>
+<div id="poll-status" class="notice" role="status">Connecting to the poll service…</div><section id="poll-list" class="poll-list" aria-live="polite"></section>
+<p class="poll-admin-link"><a href="admin.html" data-en="Administrator access" data-fa="ورود مدیر">Administrator access</a></p>
+</main><footer class="site-footer"><span>© <span id="year">2026</span> Zagrosian Keyboard</span><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav></footer></div>
+<script src="site.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="polls.js"></script>
+</body></html>

@@ -98,7 +98,7 @@
     "privacy.copy": "Copying text",
     "privacy.copy.body": "The Copy button uses the browser clipboard API when available. Clipboard access is controlled by your browser and may require permission or a secure connection.",
     "privacy.third": "Third-party resources",
-    "privacy.third.body": "The site loads Noto fonts from Google Fonts. When the font stylesheet is requested, your browser connects to Google's font service. If the font service is unavailable, system fallback fonts are used.",
+    "privacy.third.body": "The site loads one font, Noto Sans Arabic, from Google Fonts. When the font stylesheet is requested, your browser connects to Google's font service. If the font service is unavailable, a system sans-serif fallback is used.",
     "privacy.clear": "How to clear local data",
     "privacy.clear.body": "You can clear the saved draft and preferences using your browser's site-data controls. The Clear button clears the text in the editor; it does not necessarily erase every saved preference.",
     "privacy.note": "This page describes the current static-site implementation. If analytics, accounts, server-side storage or other external services are added later, this notice should be reviewed and updated before release.",
@@ -162,6 +162,7 @@
     "page.references.title": "References & Community · Zagrosian Keyboard",
     "home.preview.input": "Try the keyboard preview",
     "home.preview.placeholder": "Try a few characters…",
-    "home.preview.clear": "Clear"
+    "home.preview.clear": "Clear",
+    "keyboard.redo": "Redo"
   }
 }

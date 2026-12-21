@@ -58,6 +58,7 @@ let lang = LANGS[store.get('lang')] ? store.get('lang') : 'arami';
 let shift = 0;          // 0 off, 1 next letter, 2 caps lock
 let symbols = false;
 const history = [];
+const redoHistory = [];
 let caretStart = 0, caretEnd = 0;
 function syncSelection(){
   // Browsers may reset selectionStart/End to zero after blur; only sample while focused.
@@ -72,11 +73,56 @@ const cased = s => (lang === 'latin' && shift ? upper(s) : s);
 function remember(){
   history.push([editor.value, caretStart, caretEnd]);
   if (history.length > 200) history.shift();
+  redoHistory.length = 0;
+}
+function restoreSnapshot(snapshot){
+  editor.value = snapshot[0];
+  caretStart = snapshot[1]; caretEnd = snapshot[2];
+  try { editor.setSelectionRange(caretStart, caretEnd); } catch {}
+  changed();
+}
+function undo(){
+  const previous = history.pop();
+  if (!previous) return;
+  redoHistory.push([editor.value, caretStart, caretEnd]);
+  restoreSnapshot(previous);
+}
+function redo(){
+  const next = redoHistory.pop();
+  if (!next) return;
+  history.push([editor.value, caretStart, caretEnd]);
+  restoreSnapshot(next);
+}
+function previousGraphemeStart(value, position){
+  if (position <= 0) return 0;
+  if (typeof Intl.Segmenter === 'function') {
+    const segmenter = new Intl.Segmenter(undefined, {granularity:'grapheme'});
+    let previous = 0;
+    for (const part of segmenter.segment(value)) {
+      if (part.index >= position) break;
+      previous = part.index;
+    }
+    return previous;
+  }
+  let start = position - 1;
+  const code = value.codePointAt(start);
+  if (code >= 0xDC00 && code <= 0xDFFF && start > 0) start--;
+  while (start > 0) {
+    const cp = value.codePointAt(start);
+    const ch = String.fromCodePoint(cp);
+    if (!/\p{M}/u.test(ch) && cp !== 0xFE0F && cp !== 0xFE0E) break;
+    start--;
+    if (start > 0 && value.charCodeAt(start) >= 0xDC00 && value.charCodeAt(start) <= 0xDFFF) start--;
+  }
+  return start;
 }
 function changed(){
   store.set('text', editor.value);
   const t = editor.value.trim();
-  const chars = [...editor.value].length, count = t ? t.split(/\s+/).length : 0;
+  const chars = typeof Intl.Segmenter === 'function'
+    ? [...new Intl.Segmenter(undefined, {granularity:'grapheme'}).segment(editor.value)].length
+    : [...editor.value].length;
+  const count = t ? t.split(/\s+/).length : 0;
   const translations = window.ZAGROS_TRANSLATIONS?.translations || {}; const units = [translations['keyboard.characters'] || 'characters', translations['keyboard.words'] || 'words'];
   $('count').textContent = `${chars} ${units[0]} · ${count} ${units[1]}`;
 }
@@ -92,17 +138,12 @@ function backspace(){
   let start = caretStart; const end = caretEnd;
   if (start === end) {
     if (!start) return;
-    start -= /[\uDC00-\uDFFF]/.test(editor.value[start - 1]) ? 2 : 1;
+    start = previousGraphemeStart(editor.value, start);
   }
   remember();
   editor.setRangeText('', start, end, 'end');
   caretStart = caretEnd = start;
   changed(); click();
-}
-function undo(){
-  const last = history.pop(); if (!last) return;
-  editor.value = last[0]; caretStart = last[1]; caretEnd = last[2];
-  changed();
 }
 
 /* ---------- Sound ---------- */
@@ -243,7 +284,8 @@ board.addEventListener('contextmenu', e => e.preventDefault());
 /* ---------- Physical keyboard ---------- */
 editor.addEventListener('keydown', e => {
   const mod = e.ctrlKey || e.metaKey;
-  if (mod && e.code === 'KeyZ' && !e.shiftKey && history.length) { e.preventDefault(); undo(); return; }
+  if (mod && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && e.code === 'KeyY') { e.preventDefault(); redo(); return; }
   if (mod || e.altKey || e.isComposing) return;
   if (e.key === 'Escape') { hidePop(); return; }
   if (e.shiftKey && e.code === 'Space' && LANGS[lang].dir === 'rtl') { e.preventDefault(); insert(ZWNJ); return; }
@@ -268,23 +310,31 @@ editor.addEventListener('click', syncSelection);
 /* ---------- Toolbar ---------- */
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('undo').addEventListener('click', undo);
-$('clear').addEventListener('click', () => { if (!editor.value) return; remember(); editor.value = ''; caretStart = caretEnd = 0; changed(); });
+$('redo').addEventListener('click', redo);
+$('clear').addEventListener('click', () => { if (!editor.value) return; remember(); editor.value = ''; caretStart = caretEnd = 0; try { editor.setSelectionRange(0, 0); } catch {} changed(); });
 $('copy').addEventListener('click', async () => {
   const b = $('copy');
+  const originalLabel = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copy'] || 'Copy text';
   try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-    await navigator.clipboard.writeText(editor.value);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(editor.value);
+    } else {
+      const savedStart = caretStart, savedEnd = caretEnd;
+      editor.focus(); editor.select();
+      const copied = document.execCommand('copy');
+      if (!copied) {
+        b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copyFallback'] || 'Press Ctrl+C';
+        return; // Keep the text selected so the user can complete the copy manually.
+      }
+      editor.setSelectionRange(savedStart, savedEnd);
+      caretStart = savedStart; caretEnd = savedEnd;
+    }
     b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copied'] || 'Copied';
   } catch {
-    // Preserve the insertion point: selecting all for manual copying must not
-    // cause the next virtual-key press to replace the entire draft.
-    const savedStart = caretStart, savedEnd = caretEnd;
-    editor.focus(); editor.select();
     b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copyFallback'] || 'Press Ctrl+C';
-    editor.setSelectionRange(savedStart, savedEnd);
-    caretStart = savedStart; caretEnd = savedEnd;
+    editor.focus(); editor.select();
   }
-  setTimeout(() => (b.textContent = window.ZAGROS_TRANSLATIONS?.translations?.['keyboard.copy'] || 'Copy text'), 1800);
+  setTimeout(() => { b.textContent = originalLabel; }, 1800);
 });
 /* On touch screens, keep the phone's own keyboard closed unless asked for */
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -300,6 +350,7 @@ document.addEventListener('zagros:translations-ready', event => {
   const t = pack.translations || {};
   const copy = $('copy');
   if (copy) copy.textContent = t['keyboard.copy'] || 'Copy text';
+  if ($('redo')) $('redo').textContent = t['keyboard.redo'] || 'Redo';
   const editor = $('editor');
   if (editor) editor.placeholder = t['keyboard.placeholder'] || 'Start writing here…';
   if ($('locale') && pack.code) $('locale').value = pack.code;
