@@ -4,7 +4,7 @@ Thanks for helping improve Zagrosian Keyboard. Please keep contributions focused
 
 ## Report an issue
 
-Use the [GitHub issue tracker](https://github.com/umerfettahi/Zagrosian-Keyboard/issues/new). Include the affected layout, browser/device, steps to reproduce, expected behaviour and actual behaviour. For character or spelling changes, name the language variety and provide a source or usage context.
+Use the [GitHub issue tracker](https://github.com/umerfettahi/Zagrosian-Keyboard/issues/new) and pick the bug report or the linguistic correction form. Include the affected layout, browser/device, steps to reproduce, expected behaviour and actual behaviour. For character or spelling changes, name the language variety and provide a source or usage context.
 
 ## Submit a code change
 
@@ -27,4 +27,4 @@ Do not change unrelated keyboard layouts as part of a character correction. Avoi
 
 ## Translating the interface
 
-Translations live in `locales/*.json`, not in page HTML. Edit the appropriate file and preserve the translation keys exactly. Please use natural wording for the target language, keep technical labels consistent, and ask a fluent speaker to review Luri and regional terminology where possible. When adding a new interface string, add its key to all locale files and mark the corresponding HTML element with `data-i18n="key"`. For placeholders use `data-i18n-placeholder`; for accessible labels use `data-i18n-aria`.
+Translations live in `locales/*.json`, not in page HTML. Edit the appropriate file and preserve the translation keys exactly. Please use natural wording for the target language, keep technical labels consistent, and ask a fluent speaker to review Luri and regional terminology where possible. English and Persian (`en.json`, `fa.json`) are the selectable languages, so a new string needs its key in both. The Kurdish and Luri files (`ckb.json`, `lrc.json`) are parked and out of date. When adding a new interface string, mark the corresponding HTML element with `data-i18n="key"`. For placeholders use `data-i18n-placeholder`; for accessible labels use `data-i18n-aria`.

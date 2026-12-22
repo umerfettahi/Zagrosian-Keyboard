@@ -36,7 +36,7 @@ const LANGS = {
       BracketLeft:['ڴ'], BracketRight:['ۊ'], Semicolon:['؛',':'],
       Quote:['ء','ع'], Comma:['،','<'], Period:['.','>'], Slash:['/','؟']
     },
-    symbols: ['١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠', 'ء آ أ إ ث ذ ص ض ط ظ', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð', 'ؽ ۋ ۉ ۏ ؤ ٱ ݩ ڳ ڒ ڌ', 'لٛ اٛ کٛ اْ'].map(words)
+    symbols: ['١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ٠', 'ء آ أ إ ث ذ ص ض ط ظ', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð', 'ɛ ɥ ʷ ʰ qʰ kʷ gʷ ʋ', 'ؽ ۋ ۉ ۏ ؤ ٱ ݩ ڳ ڒ ڌ', 'لٛ اٛ کٛ اْ'].map(words)
   },
   latin: {
     code: 'ku-Latn', dir: 'ltr', placeholder: 'Start writing here…',
@@ -63,7 +63,7 @@ const LANGS = {
       BracketLeft:'â',BracketRight:'ê',Semicolon:'ş',Quote:'î',Backslash:'ç',
       Comma:'ł',Period:'ô',Slash:'û'
     },
-    symbols: ['1 2 3 4 5 6 7 8 9 0', 'ç ê î ş û â ğ ł ô ř', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð'].map(words)
+    symbols: ['1 2 3 4 5 6 7 8 9 0', 'ç ê î ş û â ğ ł ô ř', 'pʰ tʰ kʰ tʃʰ ṭ ḍ ṣ ẓ ḥ ħ', 'ʕ ʔ ŋ ʎ ɫ ɬ l̥ ɾ r ř', 'ɣ ʁ ɢ ʟ ɪ ʊ ə æ ɑ ɨ', 'ʉ ø ü ö ǰ ẘ w̥ θ ð', 'ɛ ɥ ʷ ʰ qʰ kʷ gʷ ʋ'].map(words)
   }
 };
 const ZWNJ = '\u200c';

@@ -389,3 +389,54 @@ html, body, body *, body *::before, body *::after {
 
 .keyboard-card .board.symbols-mode { gap: 4px; }
 .keyboard-card .board.symbols-mode .key { height: clamp(31px, 8vw, 40px); font-size: clamp(12px, 3.6vw, 17px); }
+
+/* Review additions: link-card titles, inline code, right-to-left tables, home facts link */
+.page-links a b{display:block;font-weight:650}
+.page-main code{background:var(--surface2);padding:1px 6px;border-radius:5px;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+:root[dir="rtl"] .sound-table th,:root[dir="rtl"] .sound-table td{text-align:right}
+.home-facts-more{margin:-18px 0 56px;text-align:center}
+.home-facts-more a{color:var(--oak);font-weight:700}
+
+/* Narrow screens: let the header wrap instead of pushing the page sideways */
+@media (max-width: 700px) {
+  .nav { height: auto; flex-wrap: wrap; gap: 10px 16px; padding: 14px 0; }
+  .nav-right { flex-wrap: wrap; gap: 10px 14px; min-width: 0; max-width: 100%; }
+  .site-links { flex-wrap: wrap; gap: 6px 14px; min-width: 0; }
+}
+
+/* Keep wide tables scrolling inside their own box, in both text directions */
+.site-shell .page-main { width: 100%; min-width: 0; }
+.page-main .table-wrap { max-width: 100%; }
+
+/* Review log table and stacked notice paragraphs */
+.log-table { min-width: 560px; }
+.log-table td:first-child, .log-table th:first-child { width: 52%; }
+.log-table td:nth-child(2) { font-weight: 400; }
+.notice p + p { margin-top: 10px; }
+.sound-table.log-table { table-layout: fixed; }
+.sound-table.log-table th:first-child, .sound-table.log-table td:first-child { width: 52%; font-weight: 400; white-space: normal; }
+.sound-table.log-table td:nth-child(2) { font-weight: 400; }
+.sound-table.log-table td:nth-child(2) { white-space: normal; letter-spacing: 0; }
+
+/* Dialect cards */
+.dialect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; margin: 14px 0 34px; }
+.dialect-card { min-width: 0; margin: 0; }
+.dialect-card h3 { margin: 0 0 4px; }
+.dialect-card ul { padding-inline-start: 1.15em; margin: 10px 0; }
+.dialect-card li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.dialect-where { color: var(--muted); margin: 0; font-size: 13px; }
+.dialect-kb { margin: 10px 0; font-size: 13px; }
+.dialect-card .reference-meta { display: block; overflow-wrap: anywhere; }
+.sound-table.dialect-table td:nth-child(2) { white-space: normal; font-weight: 400; letter-spacing: 0; }
+
+/* Responsive tables: stack rows into labelled blocks on phones */
+@media (max-width: 600px) {
+  .sound-table, .sound-table tbody, .sound-table tr, .sound-table td { display: block; width: 100% !important; min-width: 0; }
+  .sound-table { table-layout: auto; }
+  .sound-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sound-table tr { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(128,128,128,.3)); }
+  .sound-table td { border: 0; padding: 3px 0; white-space: normal !important; overflow-wrap: anywhere; }
+  .sound-table td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
+  .page-main .table-wrap { overflow-x: visible; }
+}
+@media (max-width: 400px) { .dialect-grid { gap: 10px; } .dialect-card { padding: 14px; } }

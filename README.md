@@ -1,15 +1,13 @@
 # Zagrosian Keyboard
 
-Finally, the Zagrosian Residents' United Keyboard.
-
-A responsive, keyboard-first writing tool combining Kurdish and Luri character inventories in two writing-system layouts. It runs as a static website and can be hosted with GitHub Pages.
+A responsive, keyboard-first writing tool for Kurdish and Luri in two writing systems: an Arabic-derived layout (tab label "Arami") and a Latin layout. It runs as a static website and can be hosted with GitHub Pages.
 
 ## Repository
 
 - **Source:** https://github.com/umerfettahi/Zagrosian-Keyboard
 - **Issues:** https://github.com/umerfettahi/Zagrosian-Keyboard/issues
 - **Pull requests:** https://github.com/umerfettahi/Zagrosian-Keyboard/pulls
-- **License:** GPL-3.0 (the repository already contains `LICENSE`)
+- **License:** GPL-3.0 is the declared licence. As of the 22 December 2026 review, the repository contains no `LICENSE` file. Add the GPL-3.0 text as `LICENSE` in the repository root so GitHub and users can see it.
 
 Clone with GitHub CLI:
 
@@ -23,119 +21,68 @@ Or with Git over SSH:
 git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
 ```
 
-## Project pages
+## Pages
 
-- `index.html` — project introduction and keyboard preview.
-- `about.html` — project purpose and design principles.
-- `contribute.html` — contribution guidance and GitHub workflow.
-- `contact.html` — support and issue-reporting guidance.
-- `privacy.html` — local storage and third-party font disclosure.
-- `404.html` — custom not-found page for GitHub Pages.
+- `index.html` - introduction, an interactive keyboard preview and a short summary of the scripts covered.
+- `keyboard.html` - the full, distraction-free keyboard workspace.
+- `about.html` - what the project is, the two writing systems, what is and is not covered, and how the keyboard works.
+- `dialects.html` - what published sources say about the sounds and letters of Northern, Central and Southern Kurdish, Laki, the Gorani group, with the sources consulted. English only, like the references page. Dialects with no sound description found are listed as such.
+- `references.html` - sound inventories, terminology, review log and bibliography.
+- `contribute.html`, `contact.html` - how to report problems and suggest corrections.
+- `privacy.html` - what is stored in the browser and which outside hosts are contacted.
+- `404.html` - custom not-found page for GitHub Pages.
+
+## Responsive design
+
+Pages are checked at 320, 360, 390, 667 (landscape), 768, 1024 and 1440 px in English and Persian, with no horizontal overflow. Tables stack into labelled blocks below 600 px. This was tested in a desktop browser engine, not on real phones.
 
 ## Features
 
-- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arami and Latin layouts; related Zazaki and Gorani sounds are documented with classification notes.
-- QWERTY on-screen and physical-keyboard input, cross-script output mode, long-press alternatives and an IPA/special-character layer.
-- Long-press alternatives for supported characters.
-- Undo and redo, grapheme-aware backspace, clear, reliable copy fallback, optional key sound and light/dark theme.
-- English and Persian interface languages (Kurdish and Luri translation files are retained but not selectable).
-- Browser-local draft and preference storage; no project backend.
-- One primary webfont, Noto Sans Arabic, used consistently for Latin and Arabic-derived writing; system sans-serif fallbacks remain available.
+- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arami and Latin layouts. Zazaki and Gorani sounds are documented with classification notes.
+- QWERTY on-screen and physical-keyboard input, an alternate-script output mode (the ⇄ control), long-press alternatives and an IPA/special-character layer.
+- Undo and redo, grapheme-aware backspace (where `Intl.Segmenter` is available), clear, a copy fallback, optional key sound and a light/dark theme.
+- English and Persian interface languages.
+- Browser-local draft and preference storage, with no project backend. See `privacy.html`.
+- One webfont, Noto Sans Arabic from Google Fonts, with system sans-serif fallbacks. Check the less common letters on your target browsers, because coverage can differ by font release and device.
 
 ## Run locally
 
-The interface loads translation JSON files at runtime, so serve the folder over HTTP rather than opening `index.html` directly with `file://`.
+The interface loads translation JSON files at runtime, so serve the folder over HTTP instead of opening `index.html` with `file://`.
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser. No build step or package manager is required.
+Then open `http://localhost:8000`. No build step or package manager is needed.
 
 ## Deploy with GitHub Pages
 
-1. Push the website files to the repository's `master` branch (or your chosen publishing branch).
-2. In the repository, open **Settings → Pages**.
+1. Push the site files to the repository's `master` branch.
+2. Open **Settings > Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select `master` and `/ (root)`, then save.
-5. Wait for the Pages deployment to finish. GitHub will display the published URL in Settings → Pages.
+5. Wait for the deployment. GitHub shows the published URL in Settings > Pages.
 
-All internal site navigation uses relative links, so the pages work on a GitHub Pages project-site URL.
-
-## Fonts
-
-The site requests only Noto Sans Arabic from Google Fonts and uses it consistently across the interface and keyboard. A generic system sans-serif is retained as a fallback if the font service is unavailable. Verify the full regional character inventory on target browsers: coverage of less-common letters can vary by font release and device.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) or the [contribution page](contribute.html). To report a bug or linguistic correction, use [GitHub Issues](https://github.com/umerfettahi/Zagrosian-Keyboard/issues/new). For code changes, submit a [Pull Request](https://github.com/umerfettahi/Zagrosian-Keyboard/compare).
-
-## Privacy
-
-See [privacy.html](privacy.html). Draft text and preferences are stored in browser local storage. The project does not operate a server-side text store.
-
-
-## Pages
-
-- `index.html` — project introduction and a small keyboard preview.
-- `keyboard.html` — dedicated, distraction-free keyboard workspace.
-- `about.html`, `contribute.html`, `contact.html`, `privacy.html` — supporting project pages.
-
-
-## Interface translations
-
-All public interface text is stored in editable JSON files under `locales/`:
-
-- `locales/en.json` — English (source language)
-- `locales/fa.json` — Persian
-- `locales/ckb.json` — Central Kurdish / Sorani
-- `locales/lrc.json` — Luri (project wording; native-speaker review is welcome)
-
-To add or improve a translation, edit the `translations` object in the relevant JSON file. Keep the existing keys unchanged; add the same key to every locale file when new interface text is introduced. The site loads these files at runtime, so translations can be edited without changing page markup or JavaScript.
-
-The language selector applies to the homepage, project pages and keyboard workspace. The Arami and Latin keyboard tabs are writing-system tabs and are not changed by the interface language.
-
-
-## References and community links
-
-The `references.html` page documents the project's supplied alphabet reference and selected linguistic/Unicode research. The social account URLs are intentionally kept separate in `community-links.json`, so maintainers can update official developer and project Instagram/Telegram links without editing page markup. Leave unknown links empty; the page will show a translated “not added yet” note.
-
-The `locales/` JSON files contain the page's interface translations, including the References page. Keep the same translation keys in every locale file when editing translations.
-
-## Interface translations
-
-The interface is translated from the JSON files in `locales/`:
-
-- `locales/en.json` — English
-- `locales/fa.json` — Persian
-- `locales/ckb.json` — Sorani Kurdish
-- `locales/lrc.json` — Luri
-
-Each file uses the same `translations` keys. When adding or changing interface copy, update all four files and keep the key names identical. The language selector and colour theme preference are stored in browser local storage and are shared by the homepage, keyboard and information pages on the same site origin.
-
-The homepage keyboard preview is interactive: visitors can switch between Arami and Latin, type into the preview field, insert characters by clicking preview keys, and clear the preview text. The full keyboard remains on `keyboard.html`.
-
-
-## Shared interface preferences
-
-The interface language and colour theme are shared across every page on the same
-origin. `site.js` stores them as `zagrosian:locale` and `zagrosian:theme` in
-local storage, applies them on page load, and synchronises open tabs with the
-`BroadcastChannel` API (with the browser `storage` event as a fallback).
-
-Supported interface locale files live in `locales/`: `en.json`, `fa.json`,
-`ckb.json`, and `lrc.json`. Edit the JSON values without changing their keys.
-
+Internal navigation uses relative links, so the pages work on a project-site URL. The `.nojekyll` file stops GitHub from running Jekyll on the folder.
 
 ## Interface languages
 
-The public interface currently exposes **English** and **Persian** only. Kurdish and Luri locale JSON files are retained in `locales/` for possible future reactivation, but they are not selectable.
+All public interface text is in `locales/`. The language selector offers **English** (`en.json`) and **Persian** (`fa.json`) only, and the choice is shared by every page.
 
+- Keep the same keys in `en.json` and `fa.json`. When you add text, add its key to both.
+- `ckb.json` (Central Kurdish) and `lrc.json` (Luri) are kept for possible reactivation. They are not selectable and have **not** been updated for the pages revised on 22 December 2026, so some of their text is out of date. Update them before making either language selectable.
+- Mark elements with `data-i18n`, `data-i18n-placeholder`, `data-i18n-aria` or `data-i18n-title`. Translation values may contain only `a`, `br`, `em`, `strong` and `code` markup.
 
-## Linguistic inventory and sources
+The language and theme choices are stored as `zagrosian:locale` and `zagrosian:theme` in local storage and synchronised between open tabs with `BroadcastChannel` (or the `storage` event as a fallback).
 
-`references.html` documents the Kurdish variety scope, peripheral and dialect-specific sounds, Luri phonology, the Keyman Paprik Northern Luri layout, and the project-supplied Luritin alphabet. It distinguishes phonemes, phonetic variants, orthographic letters and project-specific input conventions. It does not claim that every listed sound occurs in every dialect.
+## References and community links
 
-The Paprik character layer is based on the published Keyman keyboard source. The Luritin list is based on project-supplied material and is not presented as a universal Luri standard. Kurdish dialect inventories are summarized from the cited phonological and dialectological sources; dialect-specific claims should be checked against the cited variety and locality.
+`references.html` documents the alphabet reference supplied to the project and the linguistic and Unicode sources used. It separates phonemes, phonetic variants, orthographic letters and project conventions, and it does not claim that every listed sound occurs in every dialect. Its review log records what was checked on 22 December 2026 and what could not be verified.
 
-On `keyboard.html`, the ⇄ control toggles the main QWERTY key output to the other writing system. Long-press alternatives expose corresponding forms and extended IPA symbols. This is a practical entry aid, not a fully reversible transliteration engine.
+Social-account links are kept in `community-links.json` so they can be updated without editing page markup. Leave unknown values empty; the page then shows a "not added yet" note.
+
+On `keyboard.html`, the ⇄ control sends the output of the main keys to the other script. It is an input aid, not a fully reversible transliteration.
+
+## Contributing and privacy
+
+See `CONTRIBUTING.md` or the contribution page. Report bugs and linguistic corrections through GitHub Issues; the `.github/ISSUE_TEMPLATE` folder holds the two forms. Draft text and preferences are stored in browser local storage, and the project operates no server-side text store.

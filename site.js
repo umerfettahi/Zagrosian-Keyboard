@@ -199,6 +199,20 @@
     })
     .catch(() => {});
 
+  // Label table cells with their column heading so tables can stack on small screens.
+  function labelTables() {
+    document.querySelectorAll('table.sound-table').forEach(table => {
+      const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(row => {
+        Array.from(row.children).forEach((cell, i) => {
+          if (cell.tagName === 'TD' && heads[i]) cell.setAttribute('data-label', heads[i]);
+        });
+      });
+    });
+  }
+  labelTables();
+  document.addEventListener('zagros:translations-ready', labelTables);
+
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
