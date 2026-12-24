@@ -440,3 +440,9 @@ html, body, body *, body *::before, body *::after {
   .page-main .table-wrap { overflow-x: visible; }
 }
 @media (max-width: 400px) { .dialect-grid { gap: 10px; } .dialect-card { padding: 14px; } }
+
+/* Credit and contact in the footer */
+.footer-brand { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.footer-contact a { overflow-wrap: anywhere; }
+:root[dir="rtl"] .page-links span[dir="ltr"] { display: block; text-align: right; }

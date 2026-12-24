@@ -7,7 +7,7 @@ body:
     id: layout
     attributes:
       label: Affected layout
-      options: [Arabic script, Latin script, Shared Kurdish/Luri inventory]
+      options: [Arabic script, Latin script, Shared inventory for the whole region]
     validations:
       required: true
   - type: input

@@ -9,7 +9,7 @@ const TOUCH = matchMedia('(pointer: coarse)').matches;
 // so the hint under each key is always the physical key that types it.
 const LANGS = {
   arabic: {
-    code: 'ku', dir: 'rtl', placeholder: 'لێرە بنووسە…', name: 'Arabic',
+    code: 'ku', dir: 'rtl', placeholder: '…', name: 'Arabic',
     top: words('ێ ئ ڕ ڵ ش ج غ ع'),
     rows: ['ق و ە ر ت ی ۊ ح ۆ پ', 'ا س د ف گ ه ژ ک ل', 'ز خ چ ڤ ب ن م'].map(words),
     own: words('پ چ ڕ ژ ڤ گ ڵ ە ۆ ێ ڴ ۊ'),
@@ -41,7 +41,7 @@ const LANGS = {
     },
   },
   latin: {
-    code: 'ku-Latn', dir: 'ltr', placeholder: 'Li vir binivîse…', name: 'Latin',
+    code: 'ku-Latn', dir: 'ltr', placeholder: '…', name: 'Latin',
     top: words('ç ê î ş û ř ł ğ'),
     rows: ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m'].map(words),
     own: words('ç ê î ş û â ğ ł ô ř ž'),

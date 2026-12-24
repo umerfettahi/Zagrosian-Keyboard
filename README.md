@@ -1,6 +1,6 @@
 # Zagrosian Keyboard
 
-A responsive, keyboard-first writing tool for Kurdish and Luri in two writing systems: an Arabic-script layout and a Latin layout. It runs as a static website and can be hosted with GitHub Pages.
+A responsive, keyboard-first writing tool for the writing sounds of the Zagros in two writing systems: an Arabic-script layout and a Latin layout. It runs as a static website and can be hosted with GitHub Pages.
 
 ## Repository
 
@@ -26,7 +26,7 @@ git clone git@github.com:umerfettahi/Zagrosian-Keyboard.git
 - `index.html` - introduction, an interactive keyboard preview and a short summary of the scripts covered.
 - `keyboard.html` - the full, distraction-free keyboard workspace.
 - `about.html` - what the project is, the two writing systems, what is and is not covered, and how the keyboard works.
-- `dialects.html` - what published sources say about the sounds and letters of Northern, Central and Southern Kurdish, Laki, the Gorani group, with the sources consulted. English only, like the references page. Dialects with no sound description found are listed as such.
+- `dialects.html` ("Sounds by region") - what published sources say about the sounds and letters of the northern, central, southern and western-mountain areas, with the sources consulted. English only, like the references page. Areas with no sound description found are listed as such.
 - `references.html` - sound inventories, terminology, review log and bibliography.
 - `contribute.html`, `contact.html` - how to report problems and suggest corrections.
 - `privacy.html` - what is stored in the browser and which outside hosts are contacted.
@@ -38,7 +38,7 @@ Pages are checked at 320, 360, 390, 667 (landscape), 768, 1024 and 1440 px in En
 
 ## Features
 
-- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arabic and Latin layouts. Zazaki and Gorani sounds are documented with classification notes.
+- Character coverage for the northern, central, southern and south-eastern Zagros in Arabic and Latin layouts. Sounds of the neighbouring north-western and western-mountain varieties are documented with classification notes.
 - On-screen and physical-keyboard input with every core letter on one layer, a second layer for digits, symbols and punctuation only, every other letter and sound (Arabic-origin, dialect, IPA) behind a related main key with long-press, key preview, grouped undo and redo, copy, cut, download and share, and a settings panel (key preview, sound, vibration, hints, text size, digit style, optional other-script output).
 - Undo and redo, grapheme-aware backspace (where `Intl.Segmenter` is available), clear, a copy fallback, optional key sound and a light/dark theme.
 - English and Persian interface languages.
@@ -70,7 +70,7 @@ Internal navigation uses relative links, so the pages work on a project-site URL
 All public interface text is in `locales/`. The language selector offers **English** (`en.json`) and **Persian** (`fa.json`) only, and the choice is shared by every page.
 
 - Keep the same keys in `en.json` and `fa.json`. When you add text, add its key to both.
-- `ckb.json` (Central Kurdish) and `lrc.json` (Luri) are kept for possible reactivation. They are not selectable and have **not** been updated for the pages revised on 22 December 2026, so some of their text is out of date. Update them before making either language selectable.
+- `ckb.json` and `lrc.json` are kept for possible reactivation. They are not selectable and have **not** been updated for the pages revised on 22 December 2026, so some of their text is out of date. Update them before making either language selectable.
 - Mark elements with `data-i18n`, `data-i18n-placeholder`, `data-i18n-aria` or `data-i18n-title`. Translation values may contain only `a`, `br`, `em`, `strong` and `code` markup.
 
 Keyboard settings are stored as `zagrosian:prefs`. The language and theme choices are stored as `zagrosian:locale` and `zagrosian:theme` in local storage and synchronised between open tabs with `BroadcastChannel` (or the `storage` event as a fallback).
@@ -86,3 +86,12 @@ On `keyboard.html`, the "Other-script output" setting sends the output of the ma
 ## Contributing and privacy
 
 See `CONTRIBUTING.md` or the contribution page. Report bugs and linguistic corrections through GitHub Issues; the `.github/ISSUE_TEMPLATE` folder holds the two forms. Draft text and preferences are stored in browser local storage, and the project operates no server-side text store.
+
+## About and contact
+
+Zagrosian Keyboard is a project of Zagrosian Projects (in Persian, زاگروسیان پروژه).
+
+- Email: zagrosiyanprojects@gmail.com
+- Instagram: [@zagrosiyanprojects](https://www.instagram.com/zagrosiyanprojects/)
+
+Bug reports and linguistic corrections work best as GitHub issues, because they are public and can be tracked. Please do not send private personal information or text you typed in the keyboard.

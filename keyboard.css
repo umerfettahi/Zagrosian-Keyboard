@@ -223,3 +223,9 @@ button { cursor: pointer; }
   .tbtn.primary span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Credit in the settings sheet */
+.sheet-foot { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.5; }
+.sheet-foot b { color: var(--fg); font-size: 13px; }
+.sheet-foot .foot-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; }
+.sheet-foot a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
