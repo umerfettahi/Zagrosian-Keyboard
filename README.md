@@ -1,6 +1,6 @@
 # Zagrosian Keyboard
 
-A responsive, keyboard-first writing tool for Kurdish and Luri in two writing systems: an Arabic-derived layout (tab label "Arami") and a Latin layout. It runs as a static website and can be hosted with GitHub Pages.
+A responsive, keyboard-first writing tool for Kurdish and Luri in two writing systems: an Arabic-script layout and a Latin layout. It runs as a static website and can be hosted with GitHub Pages.
 
 ## Repository
 
@@ -38,8 +38,8 @@ Pages are checked at 320, 360, 390, 667 (landscape), 768, 1024 and 1440 px in En
 
 ## Features
 
-- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arami and Latin layouts. Zazaki and Gorani sounds are documented with classification notes.
-- QWERTY on-screen and physical-keyboard input, an alternate-script output mode (the ⇄ control), long-press alternatives and an IPA/special-character layer.
+- Kurdish (Northern, Central/Sorani and Southern) and Luri character coverage in Arabic and Latin layouts. Zazaki and Gorani sounds are documented with classification notes.
+- On-screen and physical-keyboard input with every core letter on one layer, a second layer for digits, symbols and punctuation only, every other letter and sound (Arabic-origin, dialect, IPA) behind a related main key with long-press, key preview, grouped undo and redo, copy, cut, download and share, and a settings panel (key preview, sound, vibration, hints, text size, digit style, optional other-script output).
 - Undo and redo, grapheme-aware backspace (where `Intl.Segmenter` is available), clear, a copy fallback, optional key sound and a light/dark theme.
 - English and Persian interface languages.
 - Browser-local draft and preference storage, with no project backend. See `privacy.html`.
@@ -73,7 +73,7 @@ All public interface text is in `locales/`. The language selector offers **Engli
 - `ckb.json` (Central Kurdish) and `lrc.json` (Luri) are kept for possible reactivation. They are not selectable and have **not** been updated for the pages revised on 22 December 2026, so some of their text is out of date. Update them before making either language selectable.
 - Mark elements with `data-i18n`, `data-i18n-placeholder`, `data-i18n-aria` or `data-i18n-title`. Translation values may contain only `a`, `br`, `em`, `strong` and `code` markup.
 
-The language and theme choices are stored as `zagrosian:locale` and `zagrosian:theme` in local storage and synchronised between open tabs with `BroadcastChannel` (or the `storage` event as a fallback).
+Keyboard settings are stored as `zagrosian:prefs`. The language and theme choices are stored as `zagrosian:locale` and `zagrosian:theme` in local storage and synchronised between open tabs with `BroadcastChannel` (or the `storage` event as a fallback).
 
 ## References and community links
 
@@ -81,7 +81,7 @@ The language and theme choices are stored as `zagrosian:locale` and `zagrosian:t
 
 Social-account links are kept in `community-links.json` so they can be updated without editing page markup. Leave unknown values empty; the page then shows a "not added yet" note.
 
-On `keyboard.html`, the ⇄ control sends the output of the main keys to the other script. It is an input aid, not a fully reversible transliteration.
+On `keyboard.html`, the "Other-script output" setting sends the output of the main keys to the other script. It is an input aid, not a fully reversible transliteration.
 
 ## Contributing and privacy
 

@@ -7,10 +7,10 @@
   if (!editor || !board || !tabs.length) return;
 
   const layouts = {
-    arami: ['ق و ە ر ڕ ت ی ێ ئ ۆ پ', 'ا س ش د ف گ ھ ژ ک ل ڵ', 'ز خ ج چ ڤ ب ن م ح ع غ', 'ڴ ۊ ه'],
+    arabic: ['ق و ە ر ڕ ت ی ێ ئ ۆ پ', 'ا س ش د ف گ ھ ژ ک ل ڵ', 'ز خ ج چ ڤ ب ن م ح ع غ', 'ڴ ۊ ه'],
     latin: ['q w e r t y u i o p', 'a s d f g h j k l', 'z x c v b n m', 'â ç ê ğ î ł ô ř ş û ž']
   };
-  let active = 'arami';
+  let active = 'arabic';
 
   function insert(value) {
     const start = editor.selectionStart ?? editor.value.length;
@@ -21,8 +21,8 @@
   }
   function render() {
     board.replaceChildren();
-    board.dir = active === 'arami' ? 'rtl' : 'ltr';
-    editor.dir = active === 'arami' ? 'rtl' : 'ltr';
+    board.dir = active === 'arabic' ? 'rtl' : 'ltr';
+    editor.dir = active === 'arabic' ? 'rtl' : 'ltr';
     layouts[active].forEach(line => {
       const row = document.createElement('div');
       row.className = 'preview-key-row';
@@ -44,7 +44,7 @@
     });
   }
   tabs.forEach(tab => tab.addEventListener('click', () => {
-    active = tab.dataset.previewLayout === 'latin' ? 'latin' : 'arami';
+    active = tab.dataset.previewLayout === 'latin' ? 'latin' : 'arabic';
     render();
   }));
   clear?.addEventListener('click', () => { editor.value = ''; editor.focus(); });

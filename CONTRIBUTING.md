@@ -19,7 +19,7 @@ Do not change unrelated keyboard layouts as part of a character correction. Avoi
 
 ## Project conventions
 
-- Preserve the two keyboard tabs: Arami and Latin. Kurdish and Luri characters belong in the combined script inventories, not separate language tabs.
+- Preserve the two keyboard tabs: Arabic and Latin. Kurdish and Luri characters belong in the combined script inventories, not separate language tabs.
 - Keep the combined Kurdish/Luri character inventory consistent within each script, and document regional variants.
 - Do not invent phonetic values for characters without a reliable source.
 - Test right-to-left and left-to-right text rendering where relevant.

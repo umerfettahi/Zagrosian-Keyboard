@@ -4,52 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e9">
-<meta name="description" content="A simple, responsive Zagrosian keyboard. Write and copy text on your phone or computer.">
+<meta name="description" content="A simple, responsive Zagrosian keyboard. Write and copy Kurdish text in Arabic-derived or Latin script on your phone or computer.">
 <title data-i18n="page.keyboard.title">Keyboard · Zagrosian Keyboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="keyboard.css">
 </head>
 <body>
-<div class="site-shell keyboard-only keyboard-app-shell">
-  <main id="home">
-    <section class="keyboard-page" id="workspace">
-      <div class="app-card keyboard-card">
-        <div class="keyboard-topbar">
-          <div class="app-preferences">
-            <label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span><select id="locale" aria-label="Interface language"><option value="en">English</option><option value="fa">فارسی</option></select></label>
-            <button class="theme-toggle" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
-          </div>
-          <div class="keyboard-toolbar" role="toolbar" aria-label="Text editing">
-            <button type="button" class="icon-btn" id="cross-script" aria-label="Toggle alternate script input" title="Alternate script">⇄</button>
-            <button type="button" class="icon-btn" id="undo" aria-label="Undo" title="Undo">↶</button>
-            <button type="button" class="icon-btn" id="redo" aria-label="Redo" title="Redo">↷</button>
-            <button type="button" class="icon-btn" id="clear" aria-label="Clear text" title="Clear">×</button>
-            <button type="button" class="icon-btn primary" id="copy" aria-label="Copy text" title="Copy">⧉</button>
-          </div>
-        </div>
-        <div class="langs" role="tablist" aria-label="Writing system" data-i18n-aria="keyboard.system">
-          <button type="button" role="tab" data-lang="arami"><b>Arami</b></button>
-          <button type="button" role="tab" data-lang="latin"><b>Latin</b></button>
-        </div>
-        <section class="paper">
-          <textarea id="editor" rows="4" spellcheck="false" aria-label="Your text" data-i18n-aria="keyboard.editor" data-i18n-placeholder="keyboard.placeholder"></textarea>
-          <div class="bar">
-            <span id="count" aria-live="polite"></span>
-            <div class="actions icon-actions">
-              <label class="icon-check" title="Key sound"><input type="checkbox" id="sound" aria-label="Key sound"><span aria-hidden="true">♫</span></label>
-              <label class="icon-check" id="native-label" title="Device keyboard"><input type="checkbox" id="native" aria-label="Device keyboard"><span aria-hidden="true">⌨</span></label>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M8 12h8M8 8.5h8M8 15.5h5"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 9M8 16.5l12-9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-shift" viewBox="0 0 24 24"><path d="M12 4 4.5 12H9v6h6v-6h4.5z"/></symbol>
+  <symbol id="i-caps" viewBox="0 0 24 24"><path d="M12 3.5 4.5 11H9v5h6v-5h4.5z" fill="currentColor"/><path d="M9 20h6"/></symbol>
+  <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="m12.5 9.5 5 5M17.5 9.5l-5 5"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19 6v6a2 2 0 0 1-2 2H5"/><path d="m9 10-4 4 4 4"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="appbar">
+    <a class="brand" href="index.html" data-i18n-title="kb.home" title="Home">
+      <svg class="brand-mark" viewBox="0 0 32 22" aria-hidden="true"><path d="M1 20 9 6l5 8 4-6 9 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span><b>Zagrosian</b> <span data-i18n="kb.brand.sub">Keyboard</span></span>
+    </a>
+    <div class="appbar-end">
+      <label class="locale-control"><span class="sr-only" data-i18n="language.label">Interface language</span>
+        <select id="locale" aria-label="Interface language" data-i18n-aria="language.label"><option value="en">English</option><option value="fa">فارسی</option></select></label>
+      <button class="tbtn" id="theme" data-theme-toggle type="button" aria-label="Toggle colour theme"><svg class="i"><use href="#i-theme"/></svg></button>
+      <button class="tbtn" id="settings-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings" data-i18n-aria="kb.settings" data-i18n-title="kb.settings" aria-label="Settings" title="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <div class="tabs" role="tablist" aria-label="Writing system" data-i18n-aria="keyboard.system">
+      <button type="button" role="tab" data-lang="arabic" aria-selected="true"><b>Arabic</b><small data-i18n="keyboard.arabic">Arabic script · RTL</small></button>
+      <button type="button" role="tab" data-lang="latin" aria-selected="false"><b>Latin</b><small data-i18n="keyboard.latin">Latin script · LTR</small></button>
+    </div>
+
+    <section class="editor-card" aria-label="Editor">
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your text" data-i18n-aria="keyboard.editor"></textarea>
+      <div class="editor-bar">
+        <span id="count"></span>
+        <div class="toolbar" role="toolbar" aria-label="Text editing" data-i18n-aria="kb.toolbar">
+          <button type="button" class="tbtn" id="undo" data-i18n-aria="keyboard.undo" data-i18n-title="keyboard.undo" aria-label="Undo" title="Undo" disabled><svg class="i"><use href="#i-undo"/></svg></button>
+          <button type="button" class="tbtn" id="redo" data-i18n-aria="keyboard.redo" data-i18n-title="keyboard.redo" aria-label="Redo" title="Redo" disabled><svg class="i"><use href="#i-redo"/></svg></button>
+          <button type="button" class="tbtn primary" id="copy" data-i18n-aria="keyboard.copy" aria-label="Copy text"><svg class="i" id="copy-icon"><use href="#i-copy"/></svg><span data-i18n="kb.copy">Copy</span></button>
+          <div class="menu-wrap">
+            <button type="button" class="tbtn" id="more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="more" data-i18n-aria="kb.more" data-i18n-title="kb.more" aria-label="More actions" title="More actions"><svg class="i"><use href="#i-more"/></svg></button>
+            <div class="menu" id="more" role="menu" hidden>
+              <button type="button" role="menuitem" data-act="select"><svg class="i"><use href="#i-select"/></svg><span data-i18n="kb.selectAll">Select all</span></button>
+              <button type="button" role="menuitem" data-act="cut"><svg class="i"><use href="#i-cut"/></svg><span data-i18n="kb.cut">Cut</span></button>
+              <button type="button" role="menuitem" data-act="download"><svg class="i"><use href="#i-download"/></svg><span data-i18n="kb.download">Download .txt</span></button>
+              <button type="button" role="menuitem" data-act="share" id="share-item" hidden><svg class="i"><use href="#i-share"/></svg><span data-i18n="kb.share">Share</span></button>
+              <button type="button" role="menuitem" data-act="clear" class="danger"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="kb.clear">Clear text</span></button>
             </div>
           </div>
-        </section>
-        <section class="board" id="board" dir="ltr" role="group" aria-label="On-screen keyboard"></section>
+        </div>
       </div>
     </section>
-  </main>
 
+    <section class="kb" aria-label="On-screen keyboard" data-i18n-aria="kb.keyboardLabel">
+      <div class="tip" id="tip" hidden>
+        <span data-i18n="keyboard.hint">Hold a key to see its other forms: extra letters, Arabic-origin letters and IPA sounds. The small Latin label shows its physical keyboard key.</span>
+        <button type="button" class="tbtn small" id="tip-close" data-i18n-aria="kb.dismiss" aria-label="Dismiss"><svg class="i"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="board" id="board" dir="ltr" role="group" aria-label="On-screen keyboard" data-i18n-aria="kb.keyboardLabel"></div>
+    </section>
+  </main>
 </div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="settings" role="dialog" aria-labelledby="settings-title" hidden>
+  <header><h2 id="settings-title" data-i18n="kb.settings">Settings</h2>
+    <button type="button" class="tbtn small" id="settings-close" data-i18n-aria="kb.close" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></header>
+  <div class="sheet-body">
+    <label class="switch"><span><b data-i18n="kb.set.preview">Key preview</b><small data-i18n="kb.set.preview.d">Show a larger letter above the key while you press it.</small></span><input type="checkbox" data-pref="preview"><i aria-hidden="true"></i></label>
+    <label class="switch"><span><b data-i18n="kb.set.sound">Key sound</b><small data-i18n="kb.set.sound.d">A short click for each key.</small></span><input type="checkbox" data-pref="sound"><i aria-hidden="true"></i></label>
+    <label class="switch" id="haptic-row"><span><b data-i18n="kb.set.haptic">Vibration</b><small data-i18n="kb.set.haptic.d">A light tap on touch screens that support it.</small></span><input type="checkbox" data-pref="haptic"><i aria-hidden="true"></i></label>
+    <label class="switch"><span><b data-i18n="kb.set.hints">Physical key hints</b><small data-i18n="kb.set.hints.d">Show which key to press on a computer keyboard.</small></span><input type="checkbox" data-pref="hints"><i aria-hidden="true"></i></label>
+    <label class="switch" id="device-row"><span><b data-i18n="kb.set.device">Use the device keyboard</b><small data-i18n="kb.set.device.d">Open the phone's own keyboard instead of this one.</small></span><input type="checkbox" data-pref="device"><i aria-hidden="true"></i></label>
+    <label class="switch"><span><b data-i18n="kb.set.cross">Other-script output</b><small data-i18n="kb.set.cross.d">Main keys type the other script. An input aid, not a full transliteration.</small></span><input type="checkbox" data-pref="cross"><i aria-hidden="true"></i></label>
+    <div class="choice" role="radiogroup" aria-labelledby="size-label">
+      <b id="size-label" data-i18n="kb.set.size">Text size</b>
+      <div class="seg">
+        <label><input type="radio" name="size" value="s" data-pref="size"><span data-i18n="kb.size.s">Small</span></label>
+        <label><input type="radio" name="size" value="m" data-pref="size"><span data-i18n="kb.size.m">Medium</span></label>
+        <label><input type="radio" name="size" value="l" data-pref="size"><span data-i18n="kb.size.l">Large</span></label>
+      </div>
+    </div>
+    <div class="choice" role="radiogroup" aria-labelledby="digits-label">
+      <b id="digits-label" data-i18n="kb.set.digits">Digits on the Arabic layout</b>
+      <div class="seg">
+        <label><input type="radio" name="digits" value="arabic" data-pref="digits"><span>٠١٢٣</span></label>
+        <label><input type="radio" name="digits" value="latin" data-pref="digits"><span>0123</span></label>
+      </div>
+    </div>
+    <button type="button" class="wide-btn" id="reset-data" data-i18n="kb.set.reset">Delete saved text and settings</button>
+  </div>
+</section>
+
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
 <div class="pop" id="pop" hidden></div>
+<div class="bubble" id="bubble" hidden aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" id="toast-act" hidden></button></div>
 <script src="site.js"></script>
 <script src="script.js"></script>
 </body>

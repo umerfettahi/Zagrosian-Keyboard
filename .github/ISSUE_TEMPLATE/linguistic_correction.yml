@@ -1,0 +1,38 @@
+name: Linguistic or character correction
+description: Suggest a correction to a character, spelling or keyboard mapping
+title: "[Language correction]: "
+labels: [linguistic-review]
+body:
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Affected layout
+      options: [Arabic script, Latin script, Shared Kurdish/Luri inventory]
+    validations:
+      required: true
+  - type: input
+    id: variety
+    attributes:
+      label: Language variety / dialect
+      description: Be as specific as you can.
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Character or sequence
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction and explanation
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or usage evidence
+      description: Add a publication, link, or community usage context.
+    validations:
+      required: true
